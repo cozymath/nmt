@@ -212,7 +212,7 @@ function home(){
   }
   h += '</div>';
   h += '<div class="row"><button class="btn primary" id="mix">Змішаний тест · 20 завдань</button><button class="btn" id="rep">📋 Звіт для вчителя</button><button class="btn ghost" id="reset">Скинути прогрес</button></div>';
-  h += '<p class="foot">Завдання створені за зразком НМТ 2023–2024. Прогрес зберігається в цьому браузері.</p>';
+
   app.innerHTML = h;
   var cs = app.querySelectorAll('.tcard');
   for (var i=0;i<cs.length;i++) cs[i].onclick = (function(el){ return function(){ openTopic(+el.getAttribute('data-t')); }; })(cs[i]);
@@ -968,5 +968,9 @@ function finish(){
 home();
 })();
 </script>
+  <footer style="text-align:center;padding:24px 16px;font-size:14px;opacity:.7">
+  © 2026 cozymath. Авторські матеріали сайту захищені.<br>
+  Копіювання та поширення без дозволу автора заборонені.
+</footer>
 </body>
 </html>
