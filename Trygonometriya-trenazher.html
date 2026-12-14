@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тригонометрія: інтерактивний тренажер</title>
+<meta name="claude:search" content="Інтерактивний тренажер з тригонометрії для 10 класу і підготовки до НМТ. Учень працює з тригонометричним колом, анімацією обертів і графіками sin, cos, tg, ctg, розв'язує згенеровані завдання на радіани, парність, період, формули зведення, додавання, подвійного аргументу і пониження степеня. Поруч із завданнями є дошка для малювання, є довідник формул і підсумковий тест з оцінкою.">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2038;--muted:#5d6480;--accent:#5b3fd0;--accent2:#ece7fb;--line:#ddd7ca;--ok:#1b7a50;--okbg:#e1f4e9;--bad:#b3261e;--badbg:#fbe6e4;--g:#1f9d73;--b:#3d6ee0;--o:#e08a2c;--r:#d64545}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:500;line-height:1.45;background-color:var(--bg);background-image:linear-gradient(#ebe6dd 1px,transparent 1px),linear-gradient(90deg,#ebe6dd 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 16px 48px}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:clamp(1.9rem,5.2vw,3.2rem);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;font-size:1.05rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:14px;background:linear-gradient(135deg,#ece7fb,#e4ebfb);border:1px solid #d6cff2;border-radius:20px;box-shadow:0 6px 22px rgba(60,50,90,.08)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pill{background:#fff;border:2px solid var(--accent);color:var(--accent);border-radius:99px;padding:8px 16px;font-weight:800;font-size:.95rem}
+.pill[aria-pressed="true"]{background:var(--accent);color:#fff}
+.pill.sm{padding:5px 12px;font-size:.85rem;border-width:1.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(60,50,90,.06)}
+.card h2{margin:0 0 4px;font-size:1.2rem}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.circ{display:block;width:100%;max-width:440px;margin:0 auto;height:auto;user-select:none}
+.circ [data-deg]{cursor:pointer}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hint{background:var(--accent2);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+.hint b.t{display:block;color:var(--accent);margin-bottom:2px}
+.hint summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--accent);margin:0}
+.hint summary::-webkit-details-marker{display:none}
+.hint summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.hint[open] summary::before{transform:rotate(90deg)}
+.hint:not([open]) summary::after{content:"розгорнути";font-weight:600;color:var(--muted);font-size:.8rem}
+.hint summary b.t{display:inline;margin:0}
+.hint .hb{margin-top:6px}
+.task{font-size:1.1rem;font-weight:700;margin:6px 0 10px}
+.task b{display:inline-block;max-width:100%;vertical-align:baseline}
+.stat{color:var(--muted);font-weight:700;font-size:.85rem}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.col{grid-template-columns:1fr}
+.opt,.chip{background:#faf8ff;border:2px solid var(--line);border-radius:12px;padding:10px 8px;font-weight:800;font-size:1.05rem;min-height:46px;text-align:center}
+.opt:hover,.chip:hover{border-color:var(--accent)}
+.opt.on,.chip.on{background:var(--accent2);border-color:var(--accent)}
+.opt.ok,.chip.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad,.chip.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chip.miss{border:2px dashed var(--ok);color:var(--ok)}
+.chip.cur{box-shadow:0 0 0 3px rgba(91,63,208,.35)}
+.opt:disabled,.chip:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lbl{font-weight:800;min-width:92px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:1rem}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.98rem}
+.fb.ok{background:var(--okbg);color:#12573a}
+.fb.bad{background:var(--badbg);color:#7c1a14}
+.fb p{margin:4px 0}
+.fb .m,.m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 .12em}
+.fr b{font-weight:inherit;padding:0 .18em}
+.fr b+b{border-top:.08em solid currentColor}
+.rt{white-space:nowrap;display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.15}
+.rsv{width:.7em;flex:none;display:block;overflow:visible;margin-right:-.02em}
+.ov{border-top:.075em solid currentColor;padding:.05em .08em 0 .1em}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:1.05rem}
+.info b{color:var(--accent)}
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.gwrap svg{display:block;min-width:600px;width:100%;height:auto}
+.tip{color:var(--muted);font-size:.88rem;min-height:1.3em;margin:6px 0 0}
+.props{list-style:none;margin:0;padding:0}
+.props li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:0 0 6px;cursor:pointer;background:#fff;font-size:.92rem}
+.props li.cur{border-color:var(--accent);background:var(--accent2)}
+.props li .mk{width:20px;flex:none;font-weight:900}
+.props li.ok .mk{color:var(--ok)}
+.props li.bad .mk{color:var(--bad)}
+.props li .nm{font-weight:800}
+.props li .an{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.foot{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.foot span{border:2px solid var(--accent);color:var(--accent);border-radius:99px;padding:6px 14px;font-weight:800;font-size:.9rem;background:#fff}
+
+.board canvas{display:block;width:100%;height:520px;touch-action:none;cursor:crosshair;border:1px solid var(--line);border-radius:12px;background-color:#fff;background-image:linear-gradient(#eef0f6 1px,transparent 1px),linear-gradient(90deg,#eef0f6 1px,transparent 1px);background-size:24px 24px}
+@media (max-width:820px){.board canvas{height:380px}}
+.btool{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sw{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--accent)}
+.tb{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:700;font-size:.86rem;color:var(--ink)}
+.tb:hover{border-color:var(--accent)}
+.tb.on{border-color:var(--accent);background:var(--accent2);color:var(--accent)}
+.opt.lt{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px}
+.ltr{display:inline-flex;flex:none;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:.9rem}
+.opt.ok .ltr{background:var(--ok)}.opt.bad .ltr{background:var(--bad)}
+.sol{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.sol b.t{color:var(--accent)}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin:5px 0}
+.inp{font:inherit;font-size:1.1rem;padding:9px 12px;border:2px solid var(--line);border-radius:12px;width:200px;background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--accent)}
+.small{color:var(--muted);font-size:.88rem}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.refgrid .card p{margin:7px 0;font-size:1.05rem}
+.tbl{border-collapse:collapse;width:100%;font-size:.98rem;background:#fff}
+.tbl td,.tbl th{border:1px solid var(--line);padding:7px 6px;text-align:center}
+.tbl th{background:var(--accent2)}
+.gw svg{min-width:820px}
+.lapl{list-style:none;margin:10px 0;padding:0}
+.lapl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin:0 0 6px;opacity:.45;background:#fff}
+.lapl li.on{opacity:1;border-color:var(--accent)}
+.lap{width:16px;height:16px;border-radius:50%;flex:none}
+.res{font-size:1.4rem;font-weight:800;margin:6px 0 12px}
+.pbar{height:8px;border-radius:99px;background:var(--accent2);overflow:hidden;margin:0 0 10px}
+.pbar span{display:block;height:100%;background:var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent);margin-top:4px}
+.props.mx li{cursor:default}
+.segs{display:flex;flex-wrap:wrap;gap:0;align-items:center;margin:0 0 12px;padding:6px 8px;background:#f1efe9;border-radius:12px}.segs .small{margin-right:8px}.seg{background:transparent;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:.9rem;color:var(--muted)}.seg.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.stp{display:flex;align-items:center;gap:6px}.stp b{width:18px;font-style:italic}.stp .sv{min-width:64px;text-align:center;font-weight:800;font-size:1.05rem}.steppers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;margin:10px 0}.exprops{margin-top:10px}.exrow{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.exrow b{color:var(--accent);font-size:.9rem}.exrow span{overflow-wrap:anywhere}@media(max-width:560px){.exrow{grid-template-columns:1fr;gap:2px}}
+.gwrap.exw svg{min-width:0}
+.topicbar{background:linear-gradient(135deg,#f3effd,#eaf0fc);border:1px solid #d6cff2;border-radius:18px;padding:12px 14px;margin-bottom:16px}.topicbar .small{display:block;margin-bottom:6px;font-weight:700}.topicbar .subtabs{margin:0}
+.build{background:#f7f5fd;border:1px solid #ddd6f5;border-radius:12px;padding:10px 12px;margin:0 0 10px}.build p{margin:4px 0}.bsteps{display:flex;gap:4px;flex-wrap:wrap;background:#efecf7;border-radius:10px;padding:4px;width:max-content;max-width:100%}.bsteps .seg{min-width:34px}
+.gb canvas{display:block;width:100%;height:560px;touch-action:none;cursor:crosshair;border:1px solid var(--line);border-radius:12px;background:#fff}@media (max-width:820px){.gb canvas{height:420px}}.gbopen{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Тригонометрія: інтерактивний тренажер</h1>
+<nav id="tabs"></nav>
+<section id="view"></section>
+</div>
+<script>
+/* ================= утиліти ================= */
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const MN='−',PI=Math.PI;
+const mod=(a,n)=>((a%n)+n)%n;
+/* розмітка: {a|b} — дріб, √[n] — корінь */
+function fmt(s){return String(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<span class="fr"><b>$1</b><b>$2</b></span>').replace(/√\[([^\]]+)\]/g,'<span class="rt"><svg class="rsv" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 11.5L2.4 10.2L5 18.6L9.4 .7H10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><span class="ov">$1</span></span>')}
+/* кут у градусах → радіани (рядок-розмітка) */
+function rad(deg){
+  if(deg===0)return '0';
+  let p=deg,q=180;const g=gcd(p,q);p/=g;q/=g;
+  const sg=p<0?MN:'';p=Math.abs(p);
+  const num=(p===1?'':p)+'π';
+  return q===1?sg+num:`${sg}{${num}|${q}}`;
+}
+const ANG=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+const CAND=[{k:'0',v:0,t:'0'},{k:'h',v:.5,t:'{1|2}'},{k:'s2',v:Math.SQRT2/2,t:'{√[2]|2}'},{k:'s3',v:Math.sqrt(3)/2,t:'{√[3]|2}'},{k:'1',v:1,t:'1'},{k:'t3',v:Math.sqrt(3)/3,t:'{√[3]|3}'},{k:'r3',v:Math.sqrt(3),t:'√[3]'}];
+function exactNum(v){
+  if(!isFinite(v)||Math.abs(v)>1e6)return null;
+  const a=Math.abs(v),c=CAND.find(c=>Math.abs(c.v-a)<1e-9);if(!c)return null;
+  const neg=v<-1e-12&&c.v!==0;
+  return {t:(neg?MN:'')+c.t,v:neg?-c.v:c.v};
+}
+function trig(fn,deg){
+  const r=deg*PI/180;let v;
+  if(fn==='sin')v=Math.sin(r);else if(fn==='cos')v=Math.cos(r);
+  else{if(Math.abs(Math.cos(r))<1e-9)return null;v=Math.tan(r)}
+  return exactNum(v);
+}
+const FNAME={sin:'sin',cos:'cos',tg:'tg'};
+const VALS9=['−1','−{√[3]|2}','−{√[2]|2}','−{1|2}','0','{1|2}','{√[2]|2}','{√[3]|2}','1'].map(t=>({t,v:{'−1':-1,'0':0,'1':1}[t]??(t[0]==='−'?-1:1)*({'{1|2}':.5,'{√[2]|2}':Math.SQRT2/2,'{√[3]|2}':Math.sqrt(3)/2}[t.replace('−','')])}));
+const VALSTG=['−√[3]','−1','−{√[3]|3}','0','{√[3]|3}','1','√[3]'];
+const flip=t=>t==='0'?'0':t[0]===MN?t.slice(1):MN+t;
+const stat=(ok,tot)=>`<span class="stat">Правильно: ${ok} з ${tot}</span>`;
+function svgLabel(x,y,tok,fs,fill){
+  const m=tok.match(/^(−?)\{([^|]+)\|([^}]+)\}$/);
+  if(!m)return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${fill}" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${tok}</text>`;
+  const n=m[2],d=m[3],w=Math.max(n.length,d.length)*fs*.62+4;
+  let s=`<g font-size="${fs}" font-weight="700" fill="${fill}" text-anchor="middle">`;
+  s+=`<text x="${x.toFixed(1)}" y="${(y-fs*.6).toFixed(1)}" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${n}</text><line x1="${(x-w/2).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+w/2).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${fill}" stroke-width="1.2"/><text x="${x.toFixed(1)}" y="${(y+fs*.6).toFixed(1)}" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${d}</text>`;
+  if(m[1])s+=`<text x="${(x-w/2-fs*.45).toFixed(1)}" y="${y.toFixed(1)}" dominant-baseline="central" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${MN}</text>`;
+  return s+'</g>';
+}
+
+/* ================= тригонометричне коло ================= */
+function circle(o={}){
+  const {sel=null,marks={},lab=null,proj=false,hit=true,quads=false}=o;
+  const pt=d=>[180+118*Math.cos(d*PI/180),180-118*Math.sin(d*PI/180)];
+  let s='<svg class="circ" viewBox="0 0 360 360" role="img" aria-label="Тригонометричне коло">';
+  s+='<circle cx="180" cy="180" r="118" fill="#f3f5ef" stroke="#4a4a55" stroke-width="1.6"/>';
+  s+='<g stroke="#9a9588" stroke-width="1.2"><line x1="14" y1="180" x2="346" y2="180"/><line x1="180" y1="14" x2="180" y2="346"/></g>';
+  if(quads)['I','II','III','IV'].forEach((t,i)=>{s+=`<text x="${[245,115,115,245][i]}" y="${[115,115,245,245][i]}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#b9b2dc">${t}</text>`});
+  if(sel!==null){
+    const [px,py]=pt(sel);
+    if(proj){
+      s+=`<line x1="180" y1="180" x2="${px.toFixed(1)}" y2="180" stroke="#3d6ee0" stroke-width="4.5"/>`;
+      s+=`<line x1="${px.toFixed(1)}" y1="180" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#1f9d73" stroke-width="4.5"/>`;
+      s+=`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="180" y2="${py.toFixed(1)}" stroke="#1f9d73" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    }
+    s+=`<line x1="180" y1="180" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#5b3fd0" stroke-width="2.5"/>`;
+  }
+  ANG.forEach(d=>{
+    const [x,y]=pt(d),mk=marks[d];
+    const fill=sel===d?'#5b3fd0':mk==='ok'?'#1f9d73':mk==='bad'?'#d64545':mk==='hint'?'#5b3fd0':'#fff';
+    const r=(sel===d||mk)?7:5;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#4a4a55" stroke-width="1.5"/>`;
+    if(hit)s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent" data-act="pt" data-deg="${d}"/>`;
+  });
+  if(lab){
+    const ds=lab.deg==='all'?ANG:(lab.deg||[]),rs=lab.rad==='all'?ANG:(lab.rad||[]);
+    ds.forEach(d=>{
+      const R=lab.degIn?96:146,x=180+R*Math.cos(d*PI/180),y=180-R*Math.sin(d*PI/180);
+      s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${lab.degIn?10:12}" font-weight="800" fill="#4b4f75" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">${d}°</text>`;
+    });
+    rs.forEach(d=>{
+      const R=150,x=180+R*Math.cos(d*PI/180),y=180-R*Math.sin(d*PI/180);
+      s+=svgLabel(x,y,rad(d),11,'#5b3fd0');
+    });
+  }
+  return s+'</svg>';
+}
+function quad(d){
+  if(d===0)return 'праворуч, на додатній півосі x';
+  if(d===90)return 'вгору, на додатній півосі y';
+  if(d===180)return 'ліворуч, на від\'ємній півосі x';
+  if(d===270)return 'вниз, на від\'ємній півосі y';
+  return d<90?'у I чверті':d<180?'у II чверті':d<270?'у III чверті':'у IV чверті';
+}
+
+/* ---- розділ 1 ---- */
+const S1={mode:'a',deg:30,done:false,ok:0,tot:0,last:null,mk:{},pickS:null,pickC:null,opts:[],dir:'d2r',chosen:null,refSel:null,fb:''};
+function new1(){
+  let d;do{d=pick(ANG)}while(d===S1.last);
+  S1.last=d;S1.deg=d;S1.done=false;S1.mk={};S1.qw=[];S1.first=false;S1.pickS=null;S1.pickC=null;S1.chosen=null;S1.fb='';
+  S1.dir=Math.random()<.65?'d2r':'r2d';
+  S1.opts=shuffle([d,...shuffle(ANG.filter(x=>x!==d)).slice(0,5)]);
+}
+function view1(){
+  const m=S1.mode;let lab,sel=null,proj=false;
+  if(m==='a'){lab=S1.done?{deg:[0,90,180,270,S1.deg]}:{deg:[0,90,180,270]};sel=S1.done?S1.deg:null}
+  else if(m==='b'){sel=S1.deg;lab=S1.dir==='d2r'?{deg:[S1.deg]}:{rad:[S1.deg]}}
+  else if(m==='v'){sel=S1.deg;lab={deg:[S1.deg],rad:[S1.deg],degIn:false};proj=S1.done}
+  else{sel=S1.refSel;lab={deg:'all',degIn:true,rad:'all'};proj=sel!==null}
+  if(m==='v')lab={deg:[S1.deg],rad:[S1.deg],degIn:true};
+  const rtp=rs('7').topic;
+  const tabs=[['a','Положення кута'],['r:d2r','Градуси → радіани'],['r:r2d','Радіани → градуси'],['r:val','Обчислення значень'],['r:big','Великі кути'],['ref','Довідка']].map(([k,n])=>{const on=k.startsWith('r:')?(m==='r'&&rtp===k.slice(2)):m===k;return `<button class="pill sm" data-act="s1mode" data-v="${k}" aria-pressed="${on}">${n}</button>`}).join('');
+  if(m==='r')return viewR('7',`<div class="subtabs">${tabs}</div>`);
+  let hint='',body='';
+  if(m==='a'){
+    hint='<b class="t">Підказка</b>Кут відкладають від додатного напрямку осі x проти годинникової стрілки. I чверть: від 0° до 90°, II: від 90° до 180°, III: від 180° до 270°, IV: від 270° до 360°. Кути 0°, 90°, 180°, 270° лежать на осях.';
+    const corQ=S1.deg%90===0?4:quadOf(S1.deg);
+    body=`<p class="task">У якій чверті лежить кут <b>${S1.deg}°</b>?</p><div class="opts">${['I чверть','II чверть','III чверть','IV чверть','на осі (межа чвертей)'].map((n,i)=>{let c='opt';const w=(S1.qw||[]).includes(i);if(w)c+=' bad';else if(S1.done&&i===corQ)c+=' ok';return `<button class="${c}" data-act="s1q" data-v="${i}" ${S1.done||w?'disabled':''}>${n}</button>`}).join('')}</div>`;
+  } else if(m==='b'){
+    hint='<b class="t">Правило</b>Щоб перевести градуси в радіани, множимо на {π|180}. Щоб перевести радіани в градуси, множимо на {180°|π}. Півоберт 180° це π.';
+    if(S1.dir==='d2r'){
+      body=`<p class="task">Точка <b>${S1.deg}°</b>. Скільки це радіан?</p><div class="opts">${S1.opts.map(d=>`<button class="opt${S1.chosen!==null?(d===S1.deg?' ok':d===S1.chosen?' bad':''):''}" data-act="s1opt" data-v="${d}" ${S1.done?'disabled':''}>${fmt(rad(d))}</button>`).join('')}</div>`;
+    } else {
+      body=`<p class="task">Точка <b>${fmt(rad(S1.deg))}</b>. Скільки це градусів?</p><div class="opts">${S1.opts.map(d=>`<button class="opt${S1.chosen!==null?(d===S1.deg?' ok':d===S1.chosen?' bad':''):''}" data-act="s1opt" data-v="${d}" ${S1.done?'disabled':''}>${d}°</button>`).join('')}</div>`;
+    }
+  } else if(m==='v'){
+    hint='<b class="t">Підказка</b>Точка на колі має координати (cos α; sin α). Вище осі x значення sin додатне, нижче від\'ємне. Праворуч від осі y значення cos додатне, ліворуч від\'ємне.';
+    const row=(nm,key,pk,cor)=>`<div class="row"><span class="lbl">${nm} ${S1.deg}° =</span><div class="opts" style="grid-template-columns:repeat(5,minmax(0,1fr));flex:1">${VALS9.map(v=>{let c='opt';if(S1.done){if(v.t===cor)c+=' ok';else if(v.t===pk)c+=' bad'}else if(v.t===pk)c+=' on';return `<button class="${c}" data-act="s1val" data-w="${key}" data-i="${VALS9.indexOf(v)}" ${S1.done?'disabled':''}>${fmt(v.t)}</button>`}).join('')}</div></div>`;
+    body=`<p class="task">Точка <b>${S1.deg}°</b> = <b>${fmt(rad(S1.deg))}</b>. Знайдіть sin і cos.</p>`+row('sin','S',S1.pickS,trig('sin',S1.deg).t)+row('cos','C',S1.pickC,trig('cos',S1.deg).t)+(S1.done?'':`<button class="btn" data-act="s1check" ${S1.pickS&&S1.pickC?'':'disabled'}>Перевірити</button>`);
+  } else {
+    hint='<b class="t">Довідка</b>Клацайте будь-яку точку кола: побачите кут у градусах і радіанах, а також sin, cos і tg.';
+    if(S1.refSel===null)body='<p class="task">Клацніть точку на колі.</p>';
+    else{
+      const d=S1.refSel,tg=trig('tg',d);
+      body=`<div class="info"><b>Кут</b><span>${d}° = ${fmt(rad(d))}</span><b>sin</b><span>${fmt(trig('sin',d).t)}</span><b>cos</b><span>${fmt(trig('cos',d).t)}</span><b>tg</b><span>${tg?fmt(tg.t):'не існує'}</span><b>ctg</b><span>${trigX('ctg',d)?fmt(trigX('ctg',d).t):'не існує'}</span></div>`;
+    }
+  }
+  const fb=S1.fb?`<div class="fb ${S1.fbOk?'ok':'bad'}">${S1.fb}</div>`:'';
+  const nxt=(S1.done&&m!=='ref')?`<button class="btn" data-act="s1next">Наступна точка</button>`:'';
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Тригонометричне коло</h2><span class="tag">${m==='a'?'градуси':m==='b'?'радіани':m==='v'?'значення sin, cos':'довідка'}</span></div>${circle({sel,marks:S1.mk,lab,proj,hit:m==='ref',quads:m==='a'})}</div>
+  <div class="card"><div class="head"><div class="subtabs">${tabs}</div>${m!=='ref'?stat(S1.ok,S1.tot):''}</div><div class="hint">${fmt(hint)}</div>${body}${fb}${nxt}</div></div>`;
+}
+function s1done(ok,html){S1.done=true;S1.tot++;if(ok)S1.ok++;S1.fb=html;S1.fbOk=ok}
+
+/* ---- розділ 2 ---- */
+const S2={unit:'deg',t:null,step:1,mk:{},ok:0,tot:0,bad:false,fb:'',chosen:null};
+function new2(){
+  for(let g=0;g<100;g++){
+    const fn=pick(['sin','cos','tg']);let base,angle;
+    if(fn==='tg'){
+      base=pick([0,30,45,60,120,135,150,180,210,225,240,300,315,330]);
+      let m=pick([-4,-3,-2,-1,1,2,3,4]);angle=base+180*m*(Math.random()<.5?1:0)+(Math.random()<.5?360*pick([-2,-1,1,2]):0);
+      if(angle===base)angle=base+360*pick([-2,-1,1,2]);
+    } else {
+      base=pick(ANG);angle=base+360*pick([-3,-2,-1,1,2,3]);
+    }
+    if(Math.abs(angle)>1500)continue;
+    const ans=trig(fn,angle);if(!ans)continue;
+    if(S2.t&&S2.t.fn===fn&&S2.t.angle===angle)continue;
+    S2.t={fn,angle,ans};break;
+  }
+  S2.step=1;S2.mk={};S2.bad=false;S2.fb='';S2.chosen=null;
+}
+function expr2(t){return S2.unit==='deg'?`${FNAME[t.fn]} ${t.angle<0?MN:''}${Math.abs(t.angle)}°`:`${FNAME[t.fn]}(${rad(t.angle)})`}
+function solution2(t){
+  const {fn,angle,ans}=t,A=S2.unit==='deg'?(d=>`${d<0?MN:''}${Math.abs(d)}°`):rad,nm=FNAME[fn];
+  const par=fn==='cos'?'':MN;
+  let h='';
+  if(fn==='tg'){
+    const n=Math.floor(angle/180),r=angle-180*n;
+    const sub=n===0?'':(n>0?` − ${Math.abs(n)}${S2.unit==='deg'?'·180°':'π'}`:` + ${Math.abs(n)}${S2.unit==='deg'?'·180°':'π'}`);
+    h+=`<p><b>Спосіб 1 (період тангенса ${S2.unit==='deg'?'180°':'π'}).</b> tg(${A(angle)}) = tg(${A(angle)}${sub}) = tg ${A(r)} = ${ans.t}.</p>`;
+  } else {
+    const n=Math.floor(angle/360),r=angle-360*n;
+    const sub=n===0?'':(n>0?` − ${Math.abs(n)}${S2.unit==='deg'?'·360°':'·2π'}`:` + ${Math.abs(n)}${S2.unit==='deg'?'·360°':'·2π'}`);
+    h+=`<p><b>Спосіб 1 (відкинути повні оберти).</b> ${A(angle)}${sub} = ${A(r)}, тому ${nm}(${A(angle)}) = ${nm} ${A(r)} = ${ans.t}.</p>`;
+  }
+  if(angle<0){
+    const a=-angle,pos=trig(fn,a);
+    h+=`<p><b>Спосіб 2 (парність).</b> ${fn==='cos'?'cos(−x) = cos x':nm+'(−x) = −'+nm+' x'}, тому ${nm}(${A(angle)}) = ${par}${nm}(${A(a)}) = ${par}(${pos.t}) = ${ans.t}.</p>`;
+  }
+  return h;
+}
+function view2(){
+  const t=S2.t,vals=t.fn==='tg'?VALSTG:VALS9.map(v=>v.t);
+  const lab=S2.unit==='deg'?{deg:'all'}:{rad:'all'};
+  const target=mod(t.angle,360);
+  const sel=S2.step>=2?target:null;
+  const unitTabs=[['deg','У градусах'],['rad','У радіанах']].map(([k,n])=>`<button class="pill sm" data-act="s2unit" data-v="${k}" aria-pressed="${S2.unit===k}">${n}</button>`).join('');
+  const hint=S2.unit==='deg'?'<b class="t">Правило</b>Повний оберт 360° не змінює точку на колі, тому sin і cos можна відкидати або додавати 360°. У тангенса період менший: 180°.<br>Відомо: sin(−x) = −sin x, tg(−x) = −tg x, cos(−x) = cos x.':'<b class="t">Правило</b>Повний оберт не змінює точку на колі, тому sin і cos можна відкидати або додавати 2π. У тангенса період менший: π.<br>Відомо: sin(−x) = −sin x, tg(−x) = −tg x, cos(−x) = cos x.';
+  const area=S2.step===1?`<p class="task">Крок 1. Клацніть на колі точку, у яку потрапляє кут.</p>`:`<p class="task">${S2.step===2?'Крок 2. Оберіть значення.':'Розв\'язання'}</p><div class="opts${t.fn==='tg'?'':' five'}" style="grid-template-columns:repeat(${t.fn==='tg'?4:5},minmax(0,1fr))">${vals.map((v,i)=>{let c='opt';if(S2.step===3){if(v===t.ans.t)c+=' ok';else if(v===S2.chosen)c+=' bad'}return `<button class="${c}" data-act="s2val" data-i="${i}" ${S2.step===3?'disabled':''}>${fmt(v)}</button>`}).join('')}</div>`;
+  const fb=S2.fb?`<div class="fb ${S2.fbOk?'ok':'bad'}">${S2.fb}</div>`:'';
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Відкидаємо оберти</h2><span class="tag">${S2.unit==='deg'?'градуси':'радіани'}</span></div>${circle({sel,marks:S2.mk,lab,proj:false,hit:S2.step===1})}</div>
+  <div class="card"><div class="head"><div class="subtabs">${unitTabs}</div>${stat(S2.ok,S2.tot)}</div><div class="hint">${fmt(hint)}</div><p class="task">Знайдіть значення: <b>${fmt(expr2(t))}</b></p>${area}${fb}${S2.step===3?'<button class="btn" data-act="s2next">Новий приклад</button>':''}</div></div>`;
+}
+
+/* ---- розділ 3 ---- */
+const S3={part:'circle',fn:'sin',type:'zero',ks:[],pick:new Set(),checked:false,sel:null,lastK:null,ok:0,tot:0,fb:''};
+function pred3(fn,type,k){
+  const m=mod(k,4);
+  if(fn==='sin')return type==='zero'?k%2===0:type==='max'?m===1:m===3;
+  return type==='zero'?Math.abs(k)%2===1:type==='max'?m===0:m===2;
+}
+function new3(){
+  for(let g=0;g<300;g++){
+    const fn=pick(['sin','cos']),type=pick(['zero','max','min']);
+    const ks=shuffle(Array.from({length:15},(_,i)=>i-6)).slice(0,10).sort((a,b)=>a-b);
+    const c=ks.filter(k=>pred3(fn,type,k)).length;
+    if(c>=2&&c<=5&&!(S3.fn===fn&&S3.type===type&&g<50)){S3.fn=fn;S3.type=type;S3.ks=ks;break}
+  }
+  S3.pick=new Set();S3.checked=false;S3.sel=null;S3.lastK=null;S3.fb='';
+}
+const WH3={sin:{zero:[[0,180],'Нулі синуса: ордината точки дорівнює 0. Це точки 0 і π на колі, тобто x = πk.'],max:[[90],'Найбільше значення sin x = 1: це найвища точка кола, x = {π|2} + 2πk.'],min:[[270],'Найменше значення sin x = −1: це найнижча точка кола, x = −{π|2} + 2πk (або {3π|2} + 2πk).']},
+ cos:{zero:[[90,270],'Нулі косинуса: абсциса точки дорівнює 0. Це точки {π|2} і {3π|2} на колі, тобто x = {π|2} + πk.'],max:[[0],'Найбільше значення cos x = 1: це крайня права точка кола, x = 2πk.'],min:[[180],'Найменше значення cos x = −1: це крайня ліва точка кола, x = π + 2πk.']}};
+function view3c(){
+  const S=S3,what={zero:'набуває нульових значень',max:'набуває найбільшого значення',min:'набуває найменшого значення'}[S.type];
+  const chips=S.ks.map(k=>{let c='chip';
+    if(S.checked){const cor=pred3(S.fn,S.type,k),sl=S.pick.has(k);c+=sl&&cor?' ok':sl&&!cor?' bad':!sl&&cor?' miss':''}
+    else if(S.pick.has(k))c+=' on';
+    if(S.lastK===k)c+=' cur';
+    return `<button class="${c}" data-act="s3chip" data-k="${k}" ${S.checked?'disabled':''}>${fmt(rad(k*90))}</button>`}).join('');
+  const marks={};if(S.checked)WH3[S.fn][S.type][0].forEach(d=>marks[d]='hint');
+  const good=S.ks.filter(k=>pred3(S.fn,S.type,k)).map(k=>fmt(rad(k*90))).join(', ');
+  const fb=S.checked?`<div class="fb ${S.fbOk?'ok':'bad'}"><p><b>${S.fbOk?'Правильно!':'Не зовсім.'}</b></p><p>${fmt(WH3[S.fn][S.type][1])}</p><p>Серед запропонованих підходять: <span class="m">${good}</span>.</p></div>`:'';
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Нулі, max і min</h2><span class="tag">на колі</span></div>${circle({sel:S.sel,marks,lab:{rad:'all'},hit:false})}</div>
+  <div class="card"><div class="head"><span></span>${stat(S.ok,S.tot)}</div><div class="hint"><b class="t">Підказка</b>sin x — це висота точки (координата y), cos x — відстань вправо-вліво (координата x). Клацайте число: його точка підсвітиться на колі.</div>
+  <p class="task">Серед чисел укажіть значення аргументу, при яких функція <b>y = ${S.fn} x</b> ${what}.</p>
+  <div class="opts">${chips}</div>
+  <div class="row">${S.checked?'<button class="btn" data-act="s3next">Нове завдання</button>':`<button class="btn" data-act="s3check" ${S.pick.size?'':'disabled'}>Перевірити</button>`}</div>${fb}</div></div>`;
+}
+
+/* ================= графіки ================= */
+const XMIN=-2*PI,XMAX=4*PI,GX0=44,GX1=616,FN={sin:Math.sin,cos:Math.cos,tg:Math.tan};
+const gx=x=>GX0+(x-XMIN)/(XMAX-XMIN)*(GX1-GX0);
+const gy=(fn,y)=>150-y*(fn==='tg'?40:82);
+function curve(fn,a,b){
+  const p=[];for(let x=a;x<=b+1e-9;x+=.03)p.push(gx(x).toFixed(1)+','+gy(fn,FN[fn](x)).toFixed(1));return p.join(' ');
+}
+function branches(fn){
+  if(fn!=='tg')return [[XMIN,XMAX]];
+  const r=[];for(let k=-4;k<=5;k++){const a=Math.max(XMIN,-PI/2+k*PI+.02),b=Math.min(XMAX,PI/2+k*PI-.02);if(b>a)r.push([a,b])}return r;
+}
+function layerSVG(fn,L){
+  const col=L.c||'#5b3fd0';
+  if(L.t==='seg')return L.iv.map(([a,b])=>{
+    if(fn==='tg'){a+=.03;b-=.03}a=Math.max(a,XMIN);b=Math.min(b,XMAX);
+    return b>a?`<polyline points="${curve(fn,a,b)}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" clip-path="url(#gclip)" opacity=".92"/>`:'';
+  }).join('');
+  if(L.t==='pt')return L.p.map(([x,y])=>`<circle cx="${gx(x).toFixed(1)}" cy="${gy(fn,y).toFixed(1)}" r="6" fill="#fff" stroke="${col}" stroke-width="3.5"/>${L.lab?`<text x="${(gx(x)+9).toFixed(1)}" y="${(gy(fn,y)-9).toFixed(1)}" font-size="14" font-weight="800" fill="${col}">${L.lab}</text>`:''}`).join('');
+  if(L.t==='vl')return L.x.map(x=>`<line x1="${gx(x).toFixed(1)}" y1="12" x2="${gx(x).toFixed(1)}" y2="288" stroke="${col}" stroke-width="2" stroke-dasharray="6 5"/>`).join('');
+  if(L.t==='hb'){const y1=gy(fn,L.y[1]),y2=gy(fn,L.y[0]);return `<rect x="${GX0}" y="${y1}" width="${GX1-GX0}" height="${y2-y1}" fill="${col}" opacity=".12"/><line x1="${GX0}" y1="${y1}" x2="${GX1}" y2="${y1}" stroke="${col}" stroke-width="2" stroke-dasharray="6 5"/><line x1="${GX0}" y1="${y2}" x2="${GX1}" y2="${y2}" stroke="${col}" stroke-width="2" stroke-dasharray="6 5"/>`}
+  if(L.t==='vb'){return `<rect x="${gx(L.x[0]).toFixed(1)}" y="12" width="${(gx(L.x[1])-gx(L.x[0])).toFixed(1)}" height="276" fill="${col}" opacity=".13"/><line x1="${gx(L.x[0]).toFixed(1)}" y1="12" x2="${gx(L.x[0]).toFixed(1)}" y2="288" stroke="${col}" stroke-width="2"/><line x1="${gx(L.x[1]).toFixed(1)}" y1="12" x2="${gx(L.x[1]).toFixed(1)}" y2="288" stroke="${col}" stroke-width="2"/>`}
+  if(L.t==='axx')return L.iv.map(([a,b])=>`<line x1="${gx(Math.max(a,XMIN)).toFixed(1)}" y1="150" x2="${gx(Math.min(b,XMAX)).toFixed(1)}" y2="150" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`).join('');
+  if(L.t==='axy')return `<line x1="${gx(0).toFixed(1)}" y1="${150-L.y*(fn==='tg'?40:82)}" x2="${gx(0).toFixed(1)}" y2="${150+L.y*(fn==='tg'?40:82)}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+  if(L.t==='br'){const x1=gx(L.x[0]),x2=gx(L.x[1]),y=L.y;return `<g stroke="${col}" stroke-width="3"><line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}"/><line x1="${x1.toFixed(1)}" y1="${y-7}" x2="${x1.toFixed(1)}" y2="${y+7}"/><line x1="${x2.toFixed(1)}" y1="${y-7}" x2="${x2.toFixed(1)}" y2="${y+7}"/></g><text x="${((x1+x2)/2).toFixed(1)}" y="${y-10}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${L.txt}</text>`}
+  if(L.t==='ln')return `<line x1="${gx(L.a[0]).toFixed(1)}" y1="${gy(fn,L.a[1]).toFixed(1)}" x2="${gx(L.b[0]).toFixed(1)}" y2="${gy(fn,L.b[1]).toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+  return '';
+}
+function graphSVG(fn,layers,extra=''){
+  let s=`<svg id="gsvg" viewBox="0 0 640 300" role="img" aria-label="Графік функції y = ${fn} x"><defs><clipPath id="gclip"><rect x="${GX0}" y="12" width="${GX1-GX0}" height="276"/></clipPath></defs>`;
+  s+='<rect x="0" y="0" width="640" height="300" fill="#fff"/>';
+  s+='<g stroke="#ece8df" stroke-width="1">';
+  for(let k=-4;k<=8;k++)s+=`<line x1="${gx(k*PI/2).toFixed(1)}" y1="12" x2="${gx(k*PI/2).toFixed(1)}" y2="288"/>`;
+  const ys=fn==='tg'?[-3,-2,-1,1,2,3]:[-1,1];ys.forEach(y=>s+=`<line x1="${GX0}" y1="${gy(fn,y)}" x2="${GX1}" y2="${gy(fn,y)}"/>`);
+  s+='</g>';
+  s+=`<g stroke="#2a2d44" stroke-width="1.6" fill="#2a2d44"><line x1="${GX0-8}" y1="150" x2="${GX1+14}" y2="150"/><line x1="${gx(0).toFixed(1)}" y1="296" x2="${gx(0).toFixed(1)}" y2="6"/><path d="M${GX1+22} 150 l-10 -4.5 v9z" stroke="none"/><path d="M${gx(0).toFixed(1)} 2 l-4.5 10 h9z" stroke="none"/></g>`;
+  s+=`<text x="${GX1+12}" y="168" font-size="14" font-style="italic" font-weight="700" fill="#2a2d44">x</text><text x="${(gx(0)+9).toFixed(1)}" y="14" font-size="14" font-style="italic" font-weight="700" fill="#2a2d44">y</text>`;
+  for(let k=-4;k<=8;k++)s+=svgLabel(gx(k*PI/2),k===0?166:176,k===0?'0':rad(k*90),11,'#4b4f75');
+  ys.forEach(y=>s+=`<text x="${(gx(0)-7).toFixed(1)}" y="${gy(fn,y)}" text-anchor="end" dominant-baseline="central" font-size="12" font-weight="700" fill="#4b4f75">${y<0?MN:''}${Math.abs(y)}</text>`);
+  if(fn==='tg')for(let k=-3;k<=4;k++){const x=-PI/2+k*PI;if(x>XMIN&&x<XMAX)s+=`<line x1="${gx(x).toFixed(1)}" y1="12" x2="${gx(x).toFixed(1)}" y2="288" stroke="#d64545" stroke-width="1.3" stroke-dasharray="5 4" opacity=".45"/>`}
+  branches(fn).forEach(([a,b])=>s+=`<polyline points="${curve(fn,a,b)}" fill="none" stroke="#3d6ee0" stroke-width="2.8" stroke-linejoin="round" clip-path="url(#gclip)"/>`);
+  layers.forEach(L=>s+=layerSVG(fn,L));
+  s+=extra;
+  s+='<circle id="hov" r="5.5" cx="-30" cy="-30" fill="#5b3fd0" stroke="#fff" stroke-width="2"/>';
+  return s+'</svg>';
+}
+function bindHover(fn){
+  const svg=$('#gsvg'),tip=$('#tip');if(!svg||!tip)return;
+  const move=e=>{
+    const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*640,x=XMIN+(px-GX0)/(GX1-GX0)*(XMAX-XMIN);
+    const h=$('#hov');
+    if(x<XMIN||x>XMAX){h.setAttribute('cx',-30);return}
+    const y=FN[fn](x);
+    if(Math.abs(y)>3.3){h.setAttribute('cx',-30);tip.textContent='Тут функція не існує (асимптота).';return}
+    h.setAttribute('cx',gx(x).toFixed(1));h.setAttribute('cy',gy(fn,y).toFixed(1));
+    tip.textContent=`x ≈ ${x.toFixed(2)} (≈ ${(x/PI).toFixed(2)}π);  y ≈ ${y.toFixed(2)}`.replace(/\./g,',');
+  };
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
+}
+
+/* ---- розділ 4: властивості ---- */
+const PNAMES=['Область визначення','Область значень','Період','Парність','Нулі функції','Проміжки, де y &gt; 0','Проміжки, де y &lt; 0','Проміжки зростання','Проміжки спадання','Найбільше значення','Найменше значення'];
+const K='k ∈ Z';
+const kk=s=>s+', '+K;
+const PD={
+sin:[
+ {c:'x ∈ R',d:[kk('x ≠ πk'),kk('x ≠ {π|2} + πk'),'x ∈ [−1; 1]']},
+ {c:'y ∈ [−1; 1]',d:['y ∈ R','y ∈ (−1; 1)','y ∈ [0; 1]']},
+ {c:'T = 2π',d:['T = π','T = {π|2}','T = 4π']},
+ {c:'непарна: sin(−x) = −sin x',d:['парна: sin(−x) = sin x','ні парна, ні непарна','і парна, і непарна']},
+ {c:kk('x = πk'),d:[kk('x = {π|2} + πk'),kk('x = 2πk'),kk('x = {π|2} + 2πk')]},
+ {c:kk('x ∈ (2πk; π + 2πk)'),d:[kk('x ∈ (−π + 2πk; 2πk)'),kk('x ∈ (−{π|2} + 2πk; {π|2} + 2πk)'),kk('x ∈ (πk; {π|2} + πk)')]},
+ {c:kk('x ∈ (−π + 2πk; 2πk)'),d:[kk('x ∈ (2πk; π + 2πk)'),kk('x ∈ ({π|2} + 2πk; {3π|2} + 2πk)'),kk('x ∈ (−{π|2} + 2πk; {π|2} + 2πk)')]},
+ {c:kk('x ∈ [−{π|2} + 2πk; {π|2} + 2πk]'),d:[kk('x ∈ [{π|2} + 2πk; {3π|2} + 2πk]'),kk('x ∈ [2πk; π + 2πk]'),kk('x ∈ [−π + 2πk; 2πk]')]},
+ {c:kk('x ∈ [{π|2} + 2πk; {3π|2} + 2πk]'),d:[kk('x ∈ [−{π|2} + 2πk; {π|2} + 2πk]'),kk('x ∈ [2πk; π + 2πk]'),kk('x ∈ [−π + 2πk; 2πk]')]},
+ {c:kk('y<sub>max</sub> = 1 при x = {π|2} + 2πk'),d:[kk('y<sub>max</sub> = 1 при x = 2πk'),kk('y<sub>max</sub> = 1 при x = π + 2πk'),kk('y<sub>max</sub> = 1 при x = {π|2} + πk')]},
+ {c:kk('y<sub>min</sub> = −1 при x = −{π|2} + 2πk'),d:[kk('y<sub>min</sub> = −1 при x = {π|2} + 2πk'),kk('y<sub>min</sub> = −1 при x = π + 2πk'),kk('y<sub>min</sub> = −1 при x = 2πk')]}],
+cos:[
+ {c:'x ∈ R',d:[kk('x ≠ πk'),kk('x ≠ {π|2} + πk'),'x ∈ [−1; 1]']},
+ {c:'y ∈ [−1; 1]',d:['y ∈ R','y ∈ (−1; 1)','y ∈ [0; 1]']},
+ {c:'T = 2π',d:['T = π','T = {π|2}','T = 4π']},
+ {c:'парна: cos(−x) = cos x',d:['непарна: cos(−x) = −cos x','ні парна, ні непарна','і парна, і непарна']},
+ {c:kk('x = {π|2} + πk'),d:[kk('x = πk'),kk('x = 2πk'),kk('x = {π|2} + 2πk')]},
+ {c:kk('x ∈ (−{π|2} + 2πk; {π|2} + 2πk)'),d:[kk('x ∈ ({π|2} + 2πk; {3π|2} + 2πk)'),kk('x ∈ (2πk; π + 2πk)'),kk('x ∈ (−π + 2πk; 2πk)')]},
+ {c:kk('x ∈ ({π|2} + 2πk; {3π|2} + 2πk)'),d:[kk('x ∈ (−{π|2} + 2πk; {π|2} + 2πk)'),kk('x ∈ (2πk; π + 2πk)'),kk('x ∈ (−π + 2πk; 2πk)')]},
+ {c:kk('x ∈ [−π + 2πk; 2πk]'),d:[kk('x ∈ [2πk; π + 2πk]'),kk('x ∈ [−{π|2} + 2πk; {π|2} + 2πk]'),kk('x ∈ [{π|2} + 2πk; {3π|2} + 2πk]')]},
+ {c:kk('x ∈ [2πk; π + 2πk]'),d:[kk('x ∈ [−π + 2πk; 2πk]'),kk('x ∈ [−{π|2} + 2πk; {π|2} + 2πk]'),kk('x ∈ [{π|2} + 2πk; {3π|2} + 2πk]')]},
+ {c:kk('y<sub>max</sub> = 1 при x = 2πk'),d:[kk('y<sub>max</sub> = 1 при x = π + 2πk'),kk('y<sub>max</sub> = 1 при x = {π|2} + 2πk'),kk('y<sub>max</sub> = 1 при x = πk')]},
+ {c:kk('y<sub>min</sub> = −1 при x = π + 2πk'),d:[kk('y<sub>min</sub> = −1 при x = 2πk'),kk('y<sub>min</sub> = −1 при x = −{π|2} + 2πk'),kk('y<sub>min</sub> = −1 при x = {π|2} + 2πk')]}],
+tg:[
+ {c:kk('x ≠ {π|2} + πk'),d:['x ∈ R',kk('x ≠ πk'),kk('x ≠ 2πk')]},
+ {c:'y ∈ R',d:['y ∈ [−1; 1]','y ∈ (−1; 1)','y ≠ 0']},
+ {c:'T = π',d:['T = 2π','T = {π|2}','T = 4π']},
+ {c:'непарна: tg(−x) = −tg x',d:['парна: tg(−x) = tg x','ні парна, ні непарна','і парна, і непарна']},
+ {c:kk('x = πk'),d:[kk('x = {π|2} + πk'),kk('x = 2πk'),kk('x = {π|2} + 2πk')]},
+ {c:kk('x ∈ (πk; {π|2} + πk)'),d:[kk('x ∈ (−{π|2} + πk; πk)'),kk('x ∈ (2πk; π + 2πk)'),kk('x ∈ ({π|2} + πk; π + πk)')]},
+ {c:kk('x ∈ (−{π|2} + πk; πk)'),d:[kk('x ∈ (πk; {π|2} + πk)'),kk('x ∈ (π + 2πk; 2π + 2πk)'),kk('x ∈ (−π + 2πk; 2πk)')]},
+ {c:kk('зростає на кожному проміжку (−{π|2} + πk; {π|2} + πk)'),d:[kk('спадає на кожному проміжку (−{π|2} + πk; {π|2} + πk)'),'зростає лише на проміжку (−{π|2}; {π|2})',kk('зростає на проміжках (2πk; π + 2πk)')]},
+ {c:'спадних проміжків немає',d:[kk('спадає на кожному проміжку (−{π|2} + πk; {π|2} + πk)'),kk('спадає на кожному проміжку ({π|2} + πk; π + πk)'),kk('спадає на проміжках ({π|2} + 2πk; {3π|2} + 2πk)')]},
+ {c:'найбільшого значення немає',d:[kk('y<sub>max</sub> = 1 при x = {π|2} + 2πk'),kk('y<sub>max</sub> = 1 при x = {π|4} + πk'),kk('y<sub>max</sub> = 0 при x = πk')]},
+ {c:'найменшого значення немає',d:[kk('y<sub>min</sub> = −1 при x = −{π|2} + 2πk'),kk('y<sub>min</sub> = −1 при x = −{π|4} + πk'),kk('y<sub>min</sub> = 0 при x = πk')]}]};
+const LOOK={
+ 0:{sin:'Графік тягнеться вліво і вправо без кінця: x може бути будь-яким числом (зелена вісь x).',cos:'Графік тягнеться вліво і вправо без кінця: x може бути будь-яким числом (зелена вісь x).',tg:'Червоні пунктирні лінії це асимптоти: у цих точках тангенс не існує. Зеленим виділено область визначення.'},
+ 1:{sin:'Весь графік лежить між прямими y = −1 і y = 1.',cos:'Весь графік лежить між прямими y = −1 і y = 1.',tg:'Графік піднімається і опускається необмежено: y може бути будь-яким (зелена вісь y).'},
+ 2:{sin:'Через кожні 2π графік повторюється. Виділено один період.',cos:'Через кожні 2π графік повторюється. Виділено один період.',tg:'Через кожні π графік повторюється. Виділено один період.'},
+ 3:{sin:'Точки A і B симетричні відносно початку координат: sin(−x) = −sin x.',cos:'Точки A і B симетричні відносно осі y: cos(−x) = cos x.',tg:'Точки A і B симетричні відносно початку координат: tg(−x) = −tg x.'},
+ 4:{sin:'Нулі це точки перетину графіка з віссю x.',cos:'Нулі це точки перетину графіка з віссю x.',tg:'Нулі це точки перетину графіка з віссю x.'},
+ 5:{sin:'Зеленим виділено частини графіка над віссю x.',cos:'Зеленим виділено частини графіка над віссю x.',tg:'Зеленим виділено частини графіка над віссю x.'},
+ 6:{sin:'Червоним виділено частини графіка під віссю x.',cos:'Червоним виділено частини графіка під віссю x.',tg:'Червоним виділено частини графіка під віссю x.'},
+ 7:{sin:'Зеленим виділено ділянки, де графік іде вгору (функція зростає).',cos:'Зеленим виділено ділянки, де графік іде вгору (функція зростає).',tg:'Графік іде вгору на кожному проміжку між асимптотами.'},
+ 8:{sin:'Оранжевим виділено ділянки, де графік іде вниз (функція спадає).',cos:'Оранжевим виділено ділянки, де графік іде вниз (функція спадає).',tg:'Жодна ділянка графіка не йде вниз: спадних проміжків немає.'},
+ 9:{sin:'Точки найвищого положення графіка: y = 1.',cos:'Точки найвищого положення графіка: y = 1.',tg:'Графік іде вгору необмежено, найвищої точки немає.'},
+ 10:{sin:'Точки найнижчого положення графіка: y = −1.',cos:'Точки найнижчого положення графіка: y = −1.',tg:'Графік іде вниз необмежено, найнижчої точки немає.'}};
+function ivs(f){const r=[];for(let k=-6;k<=6;k++){const [a,b]=f(k);if(b>XMIN&&a<XMAX)r.push([a,b])}return r}
+function pts(f){const r=[];for(let k=-6;k<=6;k++){const p=f(k);if(p[0]>=XMIN-1e-9&&p[0]<=XMAX+1e-9)r.push(p)}return r}
+function layersFor(fn,i){
+  const G='#1f9d73',R='#d64545',O='#e08a2c',P='#5b3fd0',h=PI/2;
+  const D={
+   sin:{pos:k=>[2*k*PI,PI+2*k*PI],neg:k=>[-PI+2*k*PI,2*k*PI],inc:k=>[-h+2*k*PI,h+2*k*PI],dec:k=>[h+2*k*PI,3*h+2*k*PI],zero:k=>[k*PI,0],max:k=>[h+2*k*PI,1],min:k=>[-h+2*k*PI,-1]},
+   cos:{pos:k=>[-h+2*k*PI,h+2*k*PI],neg:k=>[h+2*k*PI,3*h+2*k*PI],inc:k=>[-PI+2*k*PI,2*k*PI],dec:k=>[2*k*PI,PI+2*k*PI],zero:k=>[h+k*PI,0],max:k=>[2*k*PI,1],min:k=>[PI+2*k*PI,-1]},
+   tg:{pos:k=>[k*PI,h+k*PI],neg:k=>[-h+k*PI,k*PI],inc:k=>[-h+k*PI,h+k*PI],zero:k=>[k*PI,0]}}[fn];
+  const asy=()=>{const r=[];for(let k=-5;k<=5;k++){const x=-h+k*PI;if(x>XMIN&&x<XMAX)r.push(x)}return r};
+  switch(i){
+   case 0:return fn==='tg'?[{t:'axx',iv:branches('tg').map(([a,b])=>[a+.1,b-.1]),c:G},{t:'vl',x:asy(),c:R}]:[{t:'axx',iv:[[XMIN,XMAX]],c:G}];
+   case 1:return fn==='tg'?[{t:'axy',y:3.3,c:G}]:[{t:'hb',y:[-1,1],c:G}];
+   case 2:return fn==='tg'?[{t:'seg',iv:[[0,PI]],c:P},{t:'br',x:[0,PI],y:fn==='tg'?24:34,txt:'T = π',c:P}]:[{t:'seg',iv:[[0,2*PI]],c:P},{t:'br',x:[0,2*PI],y:34,txt:'T = 2π',c:P}];
+   case 3:{const a=1,f=FN[fn],A=[a,f(a)],B=[-a,f(-a)];return [{t:'ln',a:A,b:B,c:P},{t:'pt',p:[A],c:P,lab:'A'},{t:'pt',p:[B],c:P,lab:'B'}]}
+   case 4:return [{t:'pt',p:pts(D.zero),c:R}];
+   case 5:return [{t:'seg',iv:ivs(D.pos),c:G}];
+   case 6:return [{t:'seg',iv:ivs(D.neg),c:R}];
+   case 7:return [{t:'seg',iv:ivs(D.inc),c:G}];
+   case 8:return fn==='tg'?[]:[{t:'seg',iv:ivs(D.dec),c:O}];
+   case 9:return fn==='tg'?[]:[{t:'pt',p:pts(D.max),c:P}];
+   case 10:return fn==='tg'?[]:[{t:'pt',p:pts(D.min),c:P}];
+  }
+  return [];
+}
+const S4={part:'std',fn:'sin',idx:0,st:{sin:{},cos:{},tg:{}},opts:{},chosen:{}};
+function opts4(fn,i){
+  const key=fn+i;
+  if(!S4.opts[key]){const d=PD[fn][i];S4.opts[key]=shuffle([{t:d.c,ok:true},...d.d.map(t=>({t,ok:false}))])}
+  return S4.opts[key];
+}
+function view4s(){
+  const fn=S4.fn,i=S4.idx,st=S4.st[fn],ans=st[i];
+  const fnTabs=['sin','cos','tg'].map(f=>`<button class="pill sm" data-act="s4fn" data-v="${f}" aria-pressed="${fn===f}">y = ${f} x</button>`).join('');
+  const layers=ans?layersFor(fn,i):[];
+  const o=opts4(fn,i);
+  const done=Object.keys(st).length,okc=Object.values(st).filter(v=>v==='ok').length;
+  const q=`<p class="task">Властивість ${i+1} з 11: <b>${PNAMES[i]}</b> функції y = ${fn} x</p><div class="opts col">${o.map((x,j)=>{let c='opt';if(ans){if(x.ok)c+=' ok';else if(S4.chosen[fn+i]===j)c+=' bad'}return `<button class="${c}" data-act="s4q" data-j="${j}" ${ans?'disabled':''}>${fmt(x.t)}</button>`}).join('')}</div>`;
+  const fb=ans?`<div class="fb ${ans==='ok'?'ok':'bad'}"><p><b>${ans==='ok'?'Правильно!':'Правильна відповідь виділена зеленим.'}</b></p><p>${LOOK[i][fn]}</p></div><button class="btn" data-act="s4next">${done>=11?'Почати спочатку':'Наступна властивість'}</button>`:'';
+  const rows=PNAMES.map((n,j)=>{const a=st[j];return `<li class="${j===i?'cur ':''}${a||''}" data-act="s4row" data-j="${j}"><span class="mk">${a==='ok'?'✓':a==='bad'?'✗':j+1}</span><span><span class="nm">${n}</span>${a?`<span class="an">${fmt(PD[fn][j].c)}</span>`:''}</span></li>`}).join('');
+  return `<div class="card"><div class="head"><div class="subtabs">${fnTabs}</div><span class="stat">Властивості: ${done} з 11, правильно ${okc}</span></div>
+  <div class="gwrap" id="gwrap">${graphSVG(fn,layers)}</div><p class="tip" id="tip">Наведіть курсор на графік (або торкніться), щоб побачити координати точки.</p>
+  <div class="grid2" style="margin-top:12px"><div>${q}${fb}</div><div><b>Таблиця властивостей</b><ul class="props" style="margin-top:8px">${rows}</ul></div></div></div>`;
+}
+
+/* ---- розділ 5 ---- */
+const S5={sub:'zm',t:null,done:false,chosen:null,ok:0,tot:0,t2:null,done2:false,chosen2:null,ok2:0,tot2:0};
+function new5pt(){
+  const fn=pick(['sin','cos']),degs=[];for(let d=-360;d<=720;d+=15)if(d%30===0||d%45===0)degs.push(d);
+  let deg,tv;for(let g=0;g<50;g++){deg=pick(degs);tv=trig(fn,deg);if(tv)break}
+  const yes=Math.random()<.5;let shown=tv;
+  if(!yes){
+    const others=VALS9.filter(v=>v.t!==tv.t),opp=others.filter(v=>Math.abs(v.v+tv.v)<1e-9&&tv.v!==0);
+    shown=(opp.length&&Math.random()<.5)?opp[0]:pick(others);
+  }
+  S5.t={fn,deg,tv,shown,yes};S5.done=false;S5.chosen=null;
+}
+function pred5(fn,type,k){return pred3(fn,type,k)}
+function new5z(){
+  for(let g=0;g<300;g++){
+    const fn=pick(['sin','cos']),type=pick(['zero','max','min']),ka=rnd(-4,5),kb=ka+rnd(2,7);
+    if(kb>8)continue;
+    const ks=[];for(let k=ka;k<=kb;k++)if(pred5(fn,type,k))ks.push(k);
+    if(ks.length<1)continue;
+    S5.t2={fn,type,ka,kb,ks};break;
+  }
+  const c=S5.t2.ks.length,pool=shuffle([0,1,2,3,4,5,6,7].filter(x=>x!==c)).slice(0,3);
+  S5.opts2=shuffle([c,...pool]).sort((a,b)=>a-b);S5.done2=false;S5.chosen2=null;
+}
+function view5(){
+  const subTabs='';
+  if(S5.sub==='pt'){
+    const t=S5.t,x0=t.deg*PI/180;
+    const layers=[{t:'pt',p:[[x0,t.shown.v]],c:'#5b3fd0',lab:'A'}];
+    if(S5.done&&!t.yes)layers.push({t:'pt',p:[[x0,t.tv.v]],c:'#1f9d73'});
+    let fb='';
+    if(S5.done){
+      const n=Math.floor(t.deg/360),r=t.deg-360*n;
+      const red=n===0?'':`<p>Приводимо аргумент до кута з проміжку [0; 2π): ${rad(t.deg)} ${n>0?'−':'+'} ${Math.abs(2*n)}π = ${rad(r)}.</p>`;
+      const ok=S5.chosen===t.yes;
+      fb=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Правильно!':'Ні.'}</b></p>${red}<p>${t.fn}(${rad(r)}) = ${t.tv.t}${n!==0?`, отже ${t.fn}(${rad(t.deg)}) = ${t.tv.t}`:''}.</p><p>Ордината точки A дорівнює ${t.shown.t}. ${t.yes?'Значення збігається, тому графік проходить через точку A.':'Значення не збігається'+(t.tv.t===t.shown.t?'':' (потрібно '+t.tv.t+')')+', тому графік через точку A не проходить. Зеленим показано точку графіка при цьому x.'}</p></div><button class="btn" data-act="s5next">Новий приклад</button>`;
+    }
+    const ask=`Чи проходить графік функції <b>y = ${t.fn} x</b> через точку <b>A(${rad(t.deg)}; ${t.shown.t})</b>?`;
+    return `<div class="card"><div class="head"><div class="subtabs">${subTabs}</div>${stat(S5.ok,S5.tot)}</div><div class="gwrap" id="gwrap">${graphSVG(t.fn,layers)}</div><p class="tip" id="tip">Точка A показана на графіку. Наведіть курсор, щоб побачити координати кривої.</p>
+    <div class="hint" style="margin-top:12px"><b class="t">Підказка</b>Щоб перевірити точку, знайдіть значення функції при заданому x (відкиньте повні оберти) і порівняйте з ординатою точки.</div>
+    <p class="task">${fmt(ask)}</p><div class="opts n2" style="max-width:360px">${[['yes','Так'],['no','Ні']].map(([k,n])=>`<button class="opt${S5.done?((k==='yes')===t.yes?' ok':((k==='yes')===S5.chosen?' bad':'')):''}" data-act="s5ans" data-v="${k}" ${S5.done?'disabled':''}>${n}</button>`).join('')}</div>${fb}</div>`;
+  }
+  const t=S5.t2,a=t.ka*PI/2,b=t.kb*PI/2,what={zero:'нулів',max:'точок, у яких функція набуває найбільшого значення',min:'точок, у яких функція набуває найменшого значення'}[t.type];
+  const val=t.type==='zero'?0:t.type==='max'?1:-1;
+  const layers=[{t:'vb',x:[a,b],c:'#5b3fd0'}];
+  if(S5.done2)layers.push({t:'pt',p:t.ks.map(k=>[k*PI/2,val]),c:'#d64545'});
+  const ask=t.type==='zero'?`Скільки нулів має функція <b>y = ${t.fn} x</b> на проміжку <b>[${rad(t.ka*90)}; ${rad(t.kb*90)}]</b>?`:`Скільки є точок на проміжку <b>[${rad(t.ka*90)}; ${rad(t.kb*90)}]</b>, у яких функція <b>y = ${t.fn} x</b> набуває ${t.type==='max'?'найбільшого':'найменшого'} значення?`;
+  let fb='';
+  if(S5.done2){
+    const ok=S5.chosen2===t.ks.length;
+    fb=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Правильно!':'Ні.'}</b></p><p>${t.type==='zero'?'Нулі це точки, де графік перетинає вісь x':t.type==='max'?'Найвищі точки графіка (y = 1)':'Найнижчі точки графіка (y = −1)'}. На виділеному проміжку це x = <span class="m">${t.ks.map(k=>fmt(rad(k*90))).join(', ')}</span>. Усього: <b>${t.ks.length}</b>.</p><p>Кінці проміжку враховуємо, якщо вони підходять.</p></div><button class="btn" data-act="s5next">Новий приклад</button>`;
+  }
+  return `<div class="card"><div class="head"><div class="subtabs">${subTabs}</div>${stat(S5.ok2,S5.tot2)}</div><div class="gwrap" id="gwrap">${graphSVG(t.fn,layers)}</div><p class="tip" id="tip">Фіолетовим виділено проміжок. Наведіть курсор на графік, щоб побачити координати.</p>
+  <p class="task" style="margin-top:12px">${fmt(ask)}</p><div class="opts" style="max-width:520px;grid-template-columns:repeat(4,minmax(0,1fr))">${S5.opts2.map(n=>`<button class="opt${S5.done2?(n===t.ks.length?' ok':n===S5.chosen2?' bad':''):''}" data-act="s5num" data-v="${n}" ${S5.done2?'disabled':''}>${n}</button>`).join('')}</div>${fb}</div>`;
+}
+
+/* ================= каркас ================= */
+function view3(){
+  const sub=`<div class="subtabs">${[['circle','На колі'],['graph','За графіком']].map(([k,n])=>`<button class="pill sm" data-act="s3part" data-v="${k}" aria-pressed="${S3.part===k}">${n}</button>`).join('')}</div>`;
+  return sub+(S3.part==='graph'?view5():view3c());
+}
+function view4(){
+  const sub=`<div class="segs"><span class="small">Режим:</span>${[['std','Графіки тригонометричних функцій'],['ex','Графіки функцій: A·f(kx+b)+c']].map(([k,n])=>`<button class="seg${S4.part===k?' on':''}" data-act="s4part" data-v="${k}">${n}</button>`).join('')}</div>`;
+  return sub+(S4.part==='ex'?viewExplorer():view4s())+gbHTML();
+}
+/* ================= дослідник функцій y = A·f(kx+b)+c ================= */
+const EXA=[-3,-2,-1.5,-1,-.5,.5,1,1.5,2,3],EXK=[-4,-3,-2,-1,-1/2,-1/3,1/3,1/2,1,2,3,4,6],EXC=[-3,-2,-1.5,-1,-.5,0,.5,1,1.5,2,3];
+const EX={bd:{on:false,i:0,t:null},fn:'sin',abs:false,iA:6,ik:3+5,bn:0,ic:5,win:2,show:{zero:true,ext:true,per:false,sign:false,mono:false}};
+EX.ik=EXK.indexOf(1);
+const EXPRE=[
+ ['sin 3x',{fn:'sin',abs:false,A:1,k:3,bn:0,c:0}],
+ ['|sin x|',{fn:'sin',abs:true,A:1,k:1,bn:0,c:0}],
+ ['|sin 3x|',{fn:'sin',abs:true,A:1,k:3,bn:0,c:0}],
+ ['2cos {x|2}',{fn:'cos',abs:false,A:2,k:.5,bn:0,c:0}],
+ ['sin(x + {π|3})',{fn:'sin',abs:false,A:1,k:1,bn:2,c:0}],
+ ['1 − cos x',{fn:'cos',abs:false,A:-1,k:1,bn:0,c:1}],
+ ['|cos 2x|',{fn:'cos',abs:true,A:1,k:2,bn:0,c:0}],
+ ['tg 2x',{fn:'tg',abs:false,A:1,k:2,bn:0,c:0}],
+ ['|tg x|',{fn:'tg',abs:true,A:1,k:1,bn:0,c:0}],
+ ['ctg {x|2}',{fn:'ctg',abs:false,A:1,k:.5,bn:0,c:0}]];
+function exP(){return {fn:EX.fn,abs:EX.abs,A:EXA[EX.iA],k:EXK[EX.ik],c:EXC[EX.ic],bn:EX.bn}}
+function exF(x,p){const u=p.k*x+p.bn*PI/6;let g=p.fn==='sin'?Math.sin(u):p.fn==='cos'?Math.cos(u):p.fn==='tg'?Math.tan(u):1/Math.tan(u);if(p.abs)g=Math.abs(g);return p.A*g+p.c}
+function exAsy(p,lo,hi){
+  if(p.fn==='sin'||p.fn==='cos')return [];
+  const b=p.bn*PI/6,u0=p.fn==='tg'?PI/2:0,r=[],ua=p.k*lo+b,ub=p.k*hi+b,um=Math.min(ua,ub),uM=Math.max(ua,ub);
+  for(let n=Math.floor((um-u0)/PI)-1;n<=Math.ceil((uM-u0)/PI)+1;n++){const x=(u0+PI*n-b)/p.k;if(x>=lo-1e-12&&x<=hi+1e-12)r.push(x)}
+  return r.sort((a,c)=>a-c);
+}
+function exAnalyze(p){
+  const tgt=p.fn==='tg'||p.fn==='ctg',T=((tgt||p.abs)?PI:2*PI)/Math.abs(p.k),lo=-T,hi=2*T;
+  const as=exAsy(p,lo,hi),segs=[];let prev=lo;as.forEach(a=>{segs.push([prev,a]);prev=a});segs.push([prev,hi]);
+  const F=x=>exF(x,p),N=900;
+  const tern=(a,b,sg)=>{for(let i=0;i<100;i++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if(sg*F(m1)<sg*F(m2))a=m1;else b=m2}const x=(a+b)/2;return {x,v:F(x)}};
+  const roots=[],lmax=[],lmin=[];let sMax=-Infinity,sMin=Infinity;
+  segs.forEach(([a,b])=>{
+    const xs=[],vs=[];for(let i=1;i<N;i++){const x=a+(b-a)*i/N;xs.push(x);vs.push(F(x))}
+    vs.forEach(v=>{if(v>sMax)sMax=v;if(v<sMin)sMin=v});
+    for(let i=0;i<xs.length-1;i++){
+      if(vs[i]===0)roots.push(xs[i]);
+      else if(vs[i]*vs[i+1]<0){let l=xs[i],r=xs[i+1];const sl=vs[i]<0;for(let j=0;j<60;j++){const m=(l+r)/2;if((F(m)<0)===sl)l=m;else r=m}roots.push((l+r)/2)}
+    }
+    for(let i=1;i<xs.length-1;i++){
+      if(vs[i]>=vs[i-1]&&vs[i]>vs[i+1])lmax.push(tern(xs[i-1],xs[i+1],1));
+      if(vs[i]<=vs[i-1]&&vs[i]<vs[i+1])lmin.push(tern(xs[i-1],xs[i+1],-1));
+    }
+  });
+  const red=x=>{let r=((x%T)+T)%T;if(r>T-1e-7)r=0;return r};
+  const dd=a=>{a=a.slice().sort((x,y)=>x-y);const o=[];a.forEach(x=>{if(!o.length||x-o[o.length-1]>1e-6)o.push(x)});if(o.length>1&&o[0]+T-o[o.length-1]<1e-6)o.pop();return o};
+  const tol=1e-7,unbHi=sMax>50,unbLo=sMin<-50;
+  const ymax=unbHi?null:(lmax.length?Math.max(...lmax.map(e=>e.v)):sMax);
+  const ymin=unbLo?null:(lmin.length?Math.min(...lmin.map(e=>e.v)):sMin);
+  const gm=ymax===null?[]:lmax.filter(e=>e.v>=ymax-tol).map(e=>e.x);
+  const gn=ymin===null?[]:lmin.filter(e=>e.v<=ymin+tol).map(e=>e.x);
+  const touch=[...lmax,...lmin].filter(e=>Math.abs(e.v)<1e-9).map(e=>e.x);
+  let par='none';
+  const xsT=[.31,.77,1.23,1.9,2.55,3.3];let ev=true,od=true,cnt=0;
+  xsT.forEach(x=>{const a=F(x),b=F(-x);if(!isFinite(a)||!isFinite(b)||Math.abs(a)>1e6||Math.abs(b)>1e6)return;cnt++;if(Math.abs(a-b)>1e-7)ev=false;if(Math.abs(a+b)>1e-7)od=false});
+  par=!cnt?'none':(ev&&od)?'none':ev?'even':od?'odd':'none';
+  return {T,tgt,F,as:dd(as.map(red)),zeros:dd([...roots,...touch].map(red)),gm:dd(gm.map(red)),gn:dd(gn.map(red)),ext:dd([...lmax,...lmin].map(e=>red(e.x))),ymax,ymin,par};
+}
+function xr(v){
+  if(Math.abs(v)<1e-9)return '0';
+  let f=null;for(let q=1;q<=72&&!f;q++){const pp=Math.round(v/PI*q);if(Math.abs(pp/q-v/PI)<2e-7)f=[pp,q]}
+  if(f){let [pp,q]=f;g=gcd(pp,q);pp/=g;q/=g;const sg=pp<0?MN:'';pp=Math.abs(pp);const num=(pp===1?'':pp)+'π';return q===1?sg+num:`${sg}{${num}|${q}}`}
+  return (v<0?MN:'')+Math.abs(v).toFixed(3).replace('.',',');
+}
+function exIntervals(an,B,labelAt){
+  const T=an.T,m=B.length,out=[];
+  if(!m)return [{whole:true,lab:labelAt(.1234)}];
+  const isAs=x=>an.as.some(a=>Math.abs(a-x)<1e-6||Math.abs(Math.abs(a-x)-T)<1e-6);
+  for(let i=0;i<m;i++){
+    let s=B[i],e=i<m-1?B[i+1]:B[0]+T;const lab=labelAt((s+e)/2),sa=isAs(B[i]),ea=isAs(i<m-1?B[i+1]:B[0]);
+    if(e>T+1e-9){s-=T;e-=T}
+    out.push({s,e,lab,sa,ea});
+  }
+  return out;
+}
+function exSets(p,an){
+  const T=an.T,F=an.F,h=T*1e-4;
+  const zb=[...an.zeros,...an.as].sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>1e-6);
+  const sign=exIntervals(an,zb,x=>F(x)>0?'pos':'neg');
+  const mb=[...an.ext,...an.as].sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>1e-6);
+  const mono=exIntervals(an,mb,x=>F(x+h)>F(x-h)?'inc':'dec');
+  return {sign,mono};
+}
+function exProps(p,an){
+  const T=an.T,Tn=xr(T)+'n',S=exSets(p,an);
+  const lin=(a,P=T)=>Math.abs(a)<1e-9?xr(P)+'n':xr(a)+' + '+xr(P)+'n';
+  const series=(list,pre)=>{
+    if(!list.length)return null;
+    const m=list.length;let eq=m>1;
+    for(let i=0;i<m&&eq;i++){const d=(i<m-1?list[i+1]:list[0]+T)-list[i];if(Math.abs(d-T/m)>1e-6)eq=false}
+    return eq?[`${pre} = ${lin(list[0],T/m)}`]:list.map(a=>`${pre} = ${lin(a)}`);
+  };
+  const ivs=(arr,lab,mono)=>{
+    const L=arr.filter(i=>i.lab===lab);if(!L.length)return null;
+    return L.map(i=>i.whole?'x ∈ R':`x ∈ ${(mono&&!i.sa)?'[':'('}${lin(i.s)}; ${lin(i.e)}${(mono&&!i.ea)?']':')'}`).join('; ');
+  };
+  const rng=(()=>{const a=an.ymin===null?`(${MN}∞`:`[${numT(an.ymin,'frac')}`,b=an.ymax===null?'+∞)':`${numT(an.ymax,'frac')}]`;return `y ∈ ${a}; ${b}`})();
+  const ext=(v,list,nm)=>v===null?'немає':(series(list,'x')||[]).map(s=>`y<sub>${nm}</sub> = ${numT(v,'frac')} при ${s}`).join('; ');
+  const zr=series(an.zeros,'x');
+  return [
+   ['Область визначення',an.tgt?`x ≠ ${lin(an.as[0])}, n ∈ Z`:'x ∈ R'],
+   ['Область значень',rng],
+   ['Період',`T = ${xr(T)}`],
+   ['Парність',{even:'парна: y(−x) = y(x)',odd:'непарна: y(−x) = −y(x)',none:'ні парна, ні непарна'}[an.par]],
+   ['Нулі функції',zr?zr.join('; ')+', n ∈ Z':'нулів немає'],
+   ['Проміжки, де y > 0',(ivs(S.sign,'pos',false)||'немає')+', n ∈ Z'],
+   ['Проміжки, де y < 0',(ivs(S.sign,'neg',false)||'немає')+', n ∈ Z'],
+   ['Проміжки зростання',(ivs(S.mono,'inc',true)||'немає')+', n ∈ Z'],
+   ['Проміжки спадання',(ivs(S.mono,'dec',true)||'немає')+', n ∈ Z'],
+   ['Найбільше значення',an.ymax===null?'немає':ext(an.ymax,an.gm,'max')+', n ∈ Z'],
+   ['Найменше значення',an.ymin===null?'немає':ext(an.ymin,an.gn,'min')+', n ∈ Z']
+  ].map(r=>{if(/^немає, n/.test(r[1]))r[1]='немає';return r});
+}
+function exExpr(p){
+  const kx=p.k===1?'x':p.k===-1?MN+'x':(()=>{const f=toFrac(Math.abs(p.k)),sg=p.k<0?MN:'';return f[1]===1?sg+f[0]+'x':`${sg}{${f[0]===1?'':f[0]}x|${f[1]}}`})();
+  const bs=p.bn===0?'':(p.bn>0?' + ':' − ')+rad(Math.abs(p.bn)*30);
+  const arg=kx+bs,core=p.abs?`|${p.fn}(${arg})|`:`${p.fn}(${arg})`;
+  const a=p.A===1?'':p.A===-1?MN:(p.A<0?MN:'')+numT(Math.abs(p.A),'frac');
+  const cs=p.c===0?'':(p.c>0?' + ':' − ')+numT(Math.abs(p.c),'frac');
+  return `y = ${a}${core}${cs}`;
+}
+function exGraph(p,an,bd){
+  const W=EX.win*PI,T=an.T,F=an.F,x0=40,x1=620,yT=14,yB=296;
+  let yl,yh;
+  const mn=an.ymin,mx=an.ymax;
+  if(mn!==null&&mx!==null){const pad=Math.max(.6,(mx-mn)*.18);yl=mn-pad;yh=mx+pad}
+  else if(mn!==null){yl=mn-1;yh=mn+7}
+  else if(mx!==null){yh=mx+1;yl=mx-7}
+  else{yl=-4;yh=4}
+  yl=Math.min(yl,-.5);yh=Math.max(yh,.5);
+  if(bd){let lo=1e9,hi=-1e9;bd.st.forEach(q=>{for(let i=0;i<=240;i++){const x=-W+2*W*i/240,v=exF(x,q.p);if(isFinite(v)&&Math.abs(v)<=4.5){lo=Math.min(lo,v);hi=Math.max(hi,v)}}});const pd=Math.max(.5,(hi-lo)*.12);yl=Math.min(lo-pd,-.5);yh=Math.max(hi+pd,.5)}
+  const X=x=>x0+(x+W)/(2*W)*(x1-x0),Y=y=>yB-(y-yl)/(yh-yl)*(yB-yT);
+  let s=`<svg viewBox="0 0 640 320" role="img" aria-label="Графік функції"><defs><clipPath id="exclip"><rect x="${x0}" y="${yT}" width="${x1-x0}" height="${yB-yT}"/></clipPath></defs><rect width="640" height="320" fill="#fff"/>`;
+  const per=(a,b,cb)=>{for(let n=Math.floor((-W-b)/T);n<=Math.ceil((W-a)/T);n++){const lo=a+n*T,hi=b+n*T;if(hi<-W||lo>W)continue;cb(Math.max(lo,-W),Math.min(hi,W),lo,hi)}};
+  const S=exSets(p,an);
+  if(EX.show.sign&&!bd)S.sign.forEach(i=>{if(i.whole){s+=`<rect x="${x0}" y="${yT}" width="${x1-x0}" height="${yB-yT}" fill="${i.lab==='pos'?'#1f9d73':'#d64545'}" opacity=".12"/>`;return}per(i.s,i.e,(a,b)=>{s+=`<rect x="${X(a).toFixed(1)}" y="${yT}" width="${(X(b)-X(a)).toFixed(1)}" height="${yB-yT}" fill="${i.lab==='pos'?'#1f9d73':'#d64545'}" opacity=".13"/>`})});
+  const tk=EX.win===2?PI/2:PI;
+  s+='<g stroke="#ece8df" stroke-width="1">';
+  for(let x=-W;x<=W+1e-9;x+=tk)s+=`<line x1="${X(x).toFixed(1)}" y1="${yT}" x2="${X(x).toFixed(1)}" y2="${yB}"/>`;
+  const ys=(yh-yl)>10?2:1;for(let y=Math.ceil(yl);y<=yh;y+=ys)s+=`<line x1="${x0}" y1="${Y(y).toFixed(1)}" x2="${x1}" y2="${Y(y).toFixed(1)}"/>`;
+  s+='</g>';
+  s+=`<g stroke="#2a2d44" stroke-width="1.6"><line x1="${x0-6}" y1="${Y(0).toFixed(1)}" x2="${x1+8}" y2="${Y(0).toFixed(1)}"/><line x1="${X(0).toFixed(1)}" y1="${yB+4}" x2="${X(0).toFixed(1)}" y2="${yT-6}"/></g>`;
+  for(let x=-W;x<=W+1e-9;x+=tk){const dg=Math.round(x/PI*180);if(Math.abs(dg)<1)continue;s+=svgLabel(X(x),Math.min(Y(0)+16,yB+12),rad(dg),11,'#4b4f75')}
+  for(let y=Math.ceil(yl);y<=yh;y+=ys){if(y===0)continue;s+=`<text x="${(X(0)-6).toFixed(1)}" y="${Y(y).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" font-weight="700" fill="#4b4f75">${y<0?MN:''}${Math.abs(y)}</text>`}
+  const poly=(a,b,w,col,op,FF,dash)=>{const n=Math.max(40,Math.ceil((b-a)/(2*W)*1600)),pts=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,v=(FF||F)(x);if(!isFinite(v))continue;pts.push(X(x).toFixed(1)+','+Y(Math.max(-1e3,Math.min(1e3,v))).toFixed(1))}return pts.length>1?`<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="7 6"':''} ${op?`opacity="${op}"`:''} clip-path="url(#exclip)"/>`:''};
+  if(bd){
+    const curveOf=(sp,w,col,dash,asym)=>{const FF=x=>exF(x,sp),aw=exAsy(sp,-W,W),sg=[];let pv=-W;aw.forEach(a=>{sg.push([pv+(pv>-W?1e-3:0),a-1e-3]);pv=a});sg.push([pv+(pv>-W?1e-3:0),W]);let o='';if(asym)aw.forEach(a=>{o+=`<line x1="${X(a).toFixed(1)}" y1="${yT}" x2="${X(a).toFixed(1)}" y2="${yB}" stroke="#d64545" stroke-width="1.3" stroke-dasharray="5 4" opacity=".55"/>`});sg.forEach(([a,b])=>{if(b>a)o+=poly(a,b,w,col,null,FF,dash)});return o};
+    if(bd.i>0)s+=curveOf(bd.st[bd.i-1].p,2.4,'#9a9588',true,false);
+    s+=curveOf(bd.st[bd.i].p,3.2,'#3d6ee0',false,true);
+    return s+'</svg>';
+  }
+  const asW=exAsy(p,-W,W),segs=[];let prev=-W;asW.forEach(a=>{segs.push([prev+T*1e-4,a-T*1e-4]);prev=a});segs.push([prev+(prev>-W?T*1e-4:0),W]);
+  asW.forEach(a=>{s+=`<line x1="${X(a).toFixed(1)}" y1="${yT}" x2="${X(a).toFixed(1)}" y2="${yB}" stroke="#d64545" stroke-width="1.3" stroke-dasharray="5 4" opacity=".55"/>`});
+  segs.forEach(([a,b])=>{if(b>a)s+=poly(a,b,2.8,'#3d6ee0')});
+  if(EX.show.mono)S.mono.forEach(i=>{if(i.whole)return;per(i.s,i.e,(a,b,lo,hi)=>{const d=T*2e-4;s+=poly(Math.max(a,lo+(i.sa?d:0)),Math.min(b,hi-(i.ea?d:0)),5.5,i.lab==='inc'?'#1f9d73':'#e08a2c',.85)})});
+  if(EX.show.zero)an.zeros.forEach(z=>per(z,z,(a)=>{s+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="5.5" fill="#fff" stroke="#d64545" stroke-width="3"/>`}));
+  if(EX.show.ext){an.gm.forEach(z=>per(z,z,(a)=>{s+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(an.ymax).toFixed(1)}" r="5.5" fill="#5b3fd0" stroke="#fff" stroke-width="2"/>`}));an.gn.forEach(z=>per(z,z,(a)=>{s+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(an.ymin).toFixed(1)}" r="5.5" fill="#e08a2c" stroke="#fff" stroke-width="2"/>`}))}
+  if(EX.show.per){const a=an.tgt?an.as[0]:0,xa=X(a),xb=X(a+T),yy=yT+14;if(a+T<=W){s+=`<g stroke="#5b3fd0" stroke-width="2.4"><line x1="${xa.toFixed(1)}" y1="${yy}" x2="${xb.toFixed(1)}" y2="${yy}"/><line x1="${xa.toFixed(1)}" y1="${yy-6}" x2="${xa.toFixed(1)}" y2="${yy+6}"/><line x1="${xb.toFixed(1)}" y1="${yy-6}" x2="${xb.toFixed(1)}" y2="${yy+6}"/></g>`+svgLabel((xa+xb)/2,yy+16,xr(T),12,'#5b3fd0')}}
+  return s+'</svg>';
+}
+function tm(a){const t=numT(a,'frac');return 'в '+t+(Number.isInteger(a)?(a>=2&&a<=4?' рази':' разів'):' раза')}
+function exStages(p){
+  const cur={fn:p.fn,abs:false,A:1,k:1,bn:0,c:0},st=[],T0=(p.fn==='tg'||p.fn==='ctg')?PI:2*PI;
+  const add=(t,d)=>st.push({p:{...cur},t,d});
+  add('Стандартний графік',`Починаємо зі стандартного графіка <b>y = ${p.fn} x</b>. Його період ${xr(T0)}.`);
+  if(p.k!==1){
+    cur.k=p.k;const a=Math.abs(p.k);let d=`Множимо аргумент x на k = ${numT(p.k,'frac')}. Кожна точка графіка (x; y) переходить у точку (x : ${numT(a,'frac')}; y).`;
+    d+=a>1?` Графік <b>стискається до осі y</b> ${tm(a)}. Період зменшується: T = ${xr(T0)} : ${numT(a,'frac')} = <b>${xr(T0/a)}</b>.`:` Графік <b>розтягується від осі y</b> ${tm(1/a)}. Період збільшується: T = ${xr(T0)} : ${numT(a,'frac')} = <b>${xr(T0/a)}</b>.`;
+    if(p.k<0)d+=' Знак «−» біля k додатково віддзеркалює графік відносно осі y.';
+    add(`Стискаємо за x: k = ${numT(p.k,'frac')}`,d);
+  }
+  if(p.bn!==0){
+    cur.bn=p.bn;const sh=-(p.bn*PI/6)/p.k;
+    add(`Зсув за x: b = ${rad(p.bn*30)}`,`Додаємо до аргументу b = ${rad(p.bn*30)}: kx + b = k(x + b/k). Графік <b>зсувається вздовж осі x ${sh>0?'вправо':'вліво'}</b> на ${xr(Math.abs(sh))}, тобто на |b/k|.`);
+  }
+  if(p.abs){
+    cur.abs=true;
+    add('Модуль |…|',`Беремо модуль: частини графіка, що лежать <b>нижче осі x</b>, відбиваємо симетрично вгору. Тепер усі значення y ≥ 0.${(p.fn==='sin'||p.fn==='cos')?` Період sin і cos зменшується вдвічі: тепер він дорівнює ${xr(PI/Math.abs(p.k))}.`:''}`);
+  }
+  if(p.A!==1){
+    cur.A=p.A;const a=Math.abs(p.A);
+    let d=`Множимо значення функції на A = ${numT(p.A,'frac')}. Кожна точка (x; y) переходить у (x; ${numT(p.A,'frac')}·y).`;
+    d+=a>1?` Графік <b>розтягується від осі x</b> ${tm(a)}.`:a<1?` Графік <b>стискається до осі x</b> ${tm(1/a)}.`:'';
+    if(p.A<0)d+=' Знак «−» <b>віддзеркалює графік відносно осі x</b>.';
+    add(`Розтягуємо за y: A = ${numT(p.A,'frac')}`,d);
+  }
+  if(p.c!==0){
+    cur.c=p.c;
+    add(`Зсув за y: c = ${numT(p.c,'frac')}`,`Додаємо c = ${numT(p.c,'frac')}: графік <b>зсувається ${p.c>0?'вгору':'вниз'}</b> на ${numT(Math.abs(p.c),'frac')}. Усі точки (x; y) переходять у (x; y ${p.c>0?'+':'−'} ${numT(Math.abs(p.c),'frac')}).`);
+  }
+  return st;
+}
+function exStep(label,key,val){return `<div class="stp"><b>${label}</b><button class="tb" data-act="exstep" data-p="${key}" data-d="-1" aria-label="менше">−</button><span class="sv">${fmt(val)}</span><button class="tb" data-act="exstep" data-p="${key}" data-d="1" aria-label="більше">+</button></div>`}
+function viewExplorer(){
+  const p=exP(),an=exAnalyze(p),pr=exProps(p,an);
+  const bdOn=EX.bd.on,stg=bdOn?exStages(p):[];if(EX.bd.i>=stg.length)EX.bd.i=Math.max(0,stg.length-1);
+  const bdv=bdOn?{st:stg,i:EX.bd.i}:null;
+  const pills=(act,arr,cur)=>arr.map(([v,l])=>`<button class="pill sm" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${fmt(l)}</button>`).join('');
+  const shows=[['zero','нулі'],['ext','max і min'],['per','період'],['sign','знак y'],['mono','зростання / спадання']].map(([k,n])=>`<button class="tb${EX.show[k]?' on':''}" data-act="exshow" data-v="${k}">${n}</button>`).join('');
+  const rows=pr.map(([n,v])=>`<div class="exrow"><b>${n}</b><span>${fmt(v)}</span></div>`).join('');
+  return `<div class="grid2 exg"><div class="card"><div class="head"><h2>Графік</h2><span class="tag">параметри A, k, b, c</span></div>
+   <p class="task" style="margin:0 0 8px">${fmt(exExpr(p))}</p>
+   ${bdOn?`<div class="build"><div class="bsteps">${stg.map((q,i)=>`<button class="seg${i===EX.bd.i?' on':''}" data-act="exbdgo" data-i="${i}">${i+1}</button>`).join('')}</div><p class="task" style="margin:8px 0 4px">${fmt(exExpr(stg[EX.bd.i].p))}</p><p><b>${stg[EX.bd.i].t}.</b> ${fmt(stg[EX.bd.i].d)}</p></div>`:''}<div class="gwrap exw">${exGraph(p,an,bdv)}</div>
+   ${bdOn?`<div class="row"><button class="btn ghost" data-act="exbdprev" ${EX.bd.i?'':'disabled'}>← Назад</button><button class="btn" data-act="exbdnext" ${EX.bd.i<stg.length-1?'':'disabled'}>Далі →</button><button class="btn ghost" data-act="exbdplay">▶ Автоматично</button></div><p class="small">Сіра пунктирна лінія — графік на попередньому кроці, синя суцільна — поточний. ${stg.length===1?'Змініть A, k, b або c — і з’являться кроки перетворення.':''}</p>`:`<div class="row small" style="margin-top:8px">Показати на графіку: ${shows}</div>`}
+   <div class="row small">Вікно: ${[[2,'x від −2π до 2π'],[4,'x від −4π до 4π']].map(([v,l])=>`<button class="tb${EX.win===v?' on':''}" data-act="exwin" data-v="${v}">${l}</button>`).join('')}</div>
+   <p class="small">Червоні пунктирні лінії — асимптоти (там функція не існує).</p></div>
+  <div class="card"><div class="hint"><b class="t">Що змінює кожне число</b>${fmt('<b>A</b> розтягує графік по вертикалі (при A &lt; 0 перевертає). <b>k</b> стискає або розтягує по горизонталі, період T = T<sub>0</sub> : |k|. <b>b</b> зсуває графік по осі x на {−b|k}. <b>c</b> зсуває по осі y. Модуль |f| відбиває частини графіка, що нижче осі x, угору.')}</div>
+   <div class="row"><button class="btn${bdOn?'':' ghost'}" data-act="exbd">${bdOn?'✓ Покрокова побудова увімкнена':'▶ Показати покрокову побудову графіка'}</button></div>
+   <div class="row"><span class="lbl">Функція:</span>${pills('exfn',FN2.map(f=>[f,f]),EX.fn)}${pills('exabs',[[0,'f(…)'],[1,'|f(…)|']],EX.abs?1:0)}</div>
+   <div class="steppers">${exStep('A','A',numT(p.A,'frac'))}${exStep('k','k',numT(p.k,'frac'))}${exStep('b','b',p.bn===0?'0':rad(p.bn*30))}${exStep('c','c',numT(p.c,'frac'))}</div>
+   <div class="row small">Готові приклади: ${EXPRE.map(([l],i)=>`<button class="tb" data-act="expre" data-i="${i}">${fmt(l)}</button>`).join('')}</div>
+   <div class="exprops"><b class="t">Властивості функції</b>${rows}<p class="small">n ∈ Z — ціле число (кількість періодів). Значення знайдені обчисленням на графіку, формули записані через період T.</p></div></div></div>`;
+}
+
+const TABS=[['1','Коло, градуси й радіани'],['3','Нулі, max і min'],['4','Графіки і властивості функцій'],['6','Періодичність'],['9','Парність і період'],['10','Тригонометричні формули'],['11','Довідник формул'],['12','Підсумковий тест']];
+let TAB='1';
+function render(){
+  $('#tabs').innerHTML=TABS.map(([k,n],i)=>`<button class="pill" data-act="tab" data-v="${k}" aria-pressed="${TAB===k}">${i+1}. ${n}</button>`).join('');
+  const v=({1:view1,2:view2,3:view3,4:view4,5:view5,...VIEWS})[TAB]();
+  $('#view').innerHTML=v;
+  if(TAB==='4'&&S4.part==='std')bindHover(S4.fn);
+  if(TAB==='3'&&S3.part==='graph')bindHover(S5.sub==='pt'?S5.t.fn:S5.t2.fn);
+  afterRender();
+}
+const H={
+ tab:e=>{TAB=e.dataset.v;render()},
+ s1mode:e=>{const v=e.dataset.v;if(v.startsWith('r:')){const st=rs('7');S1.mode='r';st.topic=v.slice(2);newR('7')}else{S1.mode=v}S1.refSel=null;new1();render()},
+ s1next:()=>{new1();render()},
+ s1q:e=>{if(S1.done)return;const v=Number(e.dataset.v),d=S1.deg,cor=d%90===0?4:quadOf(d);
+   if(!S1.first){S1.first=true;S1.tot++;if(v===cor)S1.ok++}
+   if(v===cor){S1.done=true;S1.fbOk=true;S1.fb=`<p><b>Правильно!</b> Кут ${d}° ${quad(d)}.</p><p>На колі він показаний фіолетовим променем і точкою.</p>`}
+   else{S1.qw.push(v);S1.fbOk=false;S1.fb='<p><b>Ні, спробуйте ще раз.</b> Відлік йде проти годинникової стрілки від правої півосі x; порівняйте кут з 0°, 90°, 180° і 270°.</p>'}
+   render()},
+ s1opt:e=>{if(S1.done)return;const v=Number(e.dataset.v);S1.chosen=v;const d=S1.deg;
+   s1done(v===d,v===d?'<p><b>Правильно!</b></p>':'<p><b>Ні.</b> Правильна відповідь виділена зеленим.</p>');
+   S1.fb+=S1.dir==='d2r'?`<p>${d}° = ${d}·{π|180} = ${rad(d)}</p>`:`<p>${rad(d)} = ${rad(d)}·{180°|π} = ${d}°</p>`;S1.fb=fmt(S1.fb);render()},
+ s1val:e=>{if(S1.done)return;const t=e.dataset.t!==undefined?e.dataset.t:VALS9[Number(e.dataset.i)].t;if(e.dataset.w==='S')S1.pickS=t;else S1.pickC=t;render()},
+ s1check:()=>{const d=S1.deg,s=trig('sin',d).t,c=trig('cos',d).t,ok=S1.pickS===s&&S1.pickC===c;
+   s1done(ok,fmt(`<p><b>${ok?'Правильно!':'Перевірте відповідь.'}</b></p><p>sin ${d}° = ${s}: це ордината точки (її висота). cos ${d}° = ${c}: це абсциса точки (відстань праворуч або ліворуч).</p><p>Точка ${quad(d)}.</p>`));render()},
+ s2unit:e=>{S2.unit=e.dataset.v;new2();render()},
+ s2next:()=>{new2();render()},
+ s2val:e=>{if(S2.step!==2)return;const arr=S2.t.fn==='tg'?VALSTG:VALS9.map(x=>x.t),v=e.dataset.t!==undefined?e.dataset.t:arr[Number(e.dataset.i)],ok=v===S2.t.ans.t;S2.chosen=v;S2.step=3;S2.tot++;
+   const good=ok&&!S2.bad;if(good)S2.ok++;S2.fbOk=ok;
+   S2.fb=fmt(`<p><b>${ok?(S2.bad?'Значення правильне, але точку на колі треба було знайти інакше.':'Правильно!'):'Ні, правильне значення виділено зеленим.'}</b></p>`+solution2(S2.t));render()},
+ s3chip:e=>{if(S3.checked)return;const k=Number(e.dataset.k);if(S3.pick.has(k))S3.pick.delete(k);else S3.pick.add(k);S3.lastK=k;S3.sel=mod(k*90,360);render()},
+ s3check:()=>{const ok=S3.ks.every(k=>S3.pick.has(k)===pred3(S3.fn,S3.type,k));S3.checked=true;S3.tot++;if(ok)S3.ok++;S3.fbOk=ok;render()},
+ s3next:()=>{new3();render()},
+ s4part:e=>{S4.part=e.dataset.v;render()},
+ gbopen:()=>{GB.open=!GB.open;render();if(GB.open)setTimeout(()=>{const c=$('#gbc');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)},
+ gbtool:e=>{GB.tool=e.dataset.v;render()},
+ gbcol:e=>{GB.col=e.dataset.v;if(GB.tool==='er')GB.tool='pen';render()},
+ gbw:e=>{GB.w=Number(e.dataset.v);render()},
+ gbbg:e=>{GB.bg=e.dataset.v;render()},
+ gbgrid:()=>{GB.grid=!GB.grid;render()},
+ gbundo:()=>{if(GB.st.length){GB.redo.push(GB.st.pop());render()}},
+ gbredo:()=>{if(GB.redo.length){GB.st.push(GB.redo.pop());render()}},
+ gbclr:()=>{GB.st=[];GB.redo=[];render()},
+ gbsave:()=>{const c=$('#gbc');if(!c||!c.gbOut)return;try{const a=document.createElement('a');a.href=c.gbOut();a.download='doshka.png';document.body.appendChild(a);a.click();a.remove()}catch(_){}},
+ exbd:()=>{EX.bd.on=!EX.bd.on;EX.bd.i=0;if(!EX.bd.on&&EX.bd.t){clearInterval(EX.bd.t);EX.bd.t=null}render()},
+ exbdgo:e=>{EX.bd.i=Number(e.dataset.i);render()},
+ exbdprev:()=>{EX.bd.i=Math.max(0,EX.bd.i-1);render()},
+ exbdnext:()=>{EX.bd.i++;render()},
+ exbdplay:()=>{if(EX.bd.t)clearInterval(EX.bd.t);EX.bd.i=0;render();EX.bd.t=setInterval(()=>{if(TAB!=='4'||S4.part!=='ex'||!EX.bd.on){clearInterval(EX.bd.t);EX.bd.t=null;return}const n=exStages(exP()).length;if(EX.bd.i>=n-1){clearInterval(EX.bd.t);EX.bd.t=null;return}EX.bd.i++;render()},1800)},
+ exfn:e=>{EX.fn=e.dataset.v;render()},
+ exabs:e=>{EX.abs=e.dataset.v==='1';render()},
+ exstep:e=>{const d=Number(e.dataset.d),k=e.dataset.p;if(k==='A')EX.iA=Math.max(0,Math.min(EXA.length-1,EX.iA+d));if(k==='k')EX.ik=Math.max(0,Math.min(EXK.length-1,EX.ik+d));if(k==='c')EX.ic=Math.max(0,Math.min(EXC.length-1,EX.ic+d));if(k==='b')EX.bn=Math.max(-12,Math.min(12,EX.bn+d));render()},
+ expre:e=>{const q=EXPRE[Number(e.dataset.i)][1],f=(L,v)=>L.findIndex(x=>Math.abs(x-v)<1e-9);EX.fn=q.fn;EX.abs=q.abs;EX.iA=f(EXA,q.A);EX.ik=f(EXK,q.k);EX.ic=f(EXC,q.c);EX.bn=q.bn;render()},
+ exshow:e=>{EX.show[e.dataset.v]=!EX.show[e.dataset.v];render()},
+ exwin:e=>{EX.win=Number(e.dataset.v);render()},
+ s4fn:e=>{S4.fn=e.dataset.v;S4.idx=0;render()},
+ s4q:e=>{const fn=S4.fn,i=S4.idx;if(S4.st[fn][i])return;const j=Number(e.dataset.j),o=opts4(fn,i);S4.chosen[fn+i]=j;S4.st[fn][i]=o[j].ok?'ok':'bad';render()},
+ s4row:e=>{S4.idx=Number(e.dataset.j);render()},
+ s4next:()=>{const fn=S4.fn,st=S4.st[fn];if(Object.keys(st).length>=11){S4.st[fn]={};Object.keys(S4.opts).filter(k=>k.startsWith(fn)).forEach(k=>delete S4.opts[k]);S4.idx=0}else{let i=S4.idx;for(let n=0;n<11;n++){i=(i+1)%11;if(!st[i]){S4.idx=i;break}}}render()},
+ s3part:e=>{S3.part=e.dataset.v;render()},
+ s5sub:e=>{S5.sub=e.dataset.v;render()},
+ s5ans:e=>{if(S5.done)return;S5.chosen=e.dataset.v==='yes';S5.done=true;S5.tot++;if(S5.chosen===S5.t.yes)S5.ok++;render()},
+ s5num:e=>{if(S5.done2)return;S5.chosen2=Number(e.dataset.v);S5.done2=true;S5.tot2++;if(S5.chosen2===S5.t2.ks.length)S5.ok2++;render()},
+ s5next:()=>{if(S5.sub==='pt')new5pt();else new5z();render()},
+ pt:e=>{const d=Number(e.dataset.deg);
+   if(TAB==='1'){
+     if(S1.mode==='a'&&!S1.done){const ok=d===S1.deg;S1.mk[d]=ok?'ok':'bad';if(!ok)S1.mk[S1.deg]='hint';
+       s1done(ok,ok?`<p><b>Правильно!</b> Кут ${S1.deg}° ${quad(S1.deg)}.</p>`:`<p><b>Ні.</b> Ви обрали точку ${d}°. Кут ${S1.deg}° ${quad(S1.deg)}: правильна точка виділена фіолетовим.</p>`);render()}
+     else if(S1.mode==='ref'){S1.refSel=d;render()}
+   } else if((TAB==='2'||(TAB==='10'&&S9.sub==='big'))&&S2.step===1){
+     const target=mod(S2.t.angle,360),ok=d===target;S2.mk[d]=ok?'ok':'bad';if(!ok){S2.mk[target]='hint';S2.bad=true}
+     S2.step=2;S2.fb=ok?'':`<p>Кут ${S2.unit==='deg'?S2.t.angle+'°':''} потрапляє в іншу точку: вона виділена фіолетовим. Тепер знайдіть значення.</p>`;S2.fbOk=false;if(ok)S2.fb='';render()}
+ }
+};
+/* ================= НОВІ РОЗДІЛИ ================= */
+const FN2=['sin','cos','tg','ctg'];
+const CO={sin:'cos',cos:'sin',tg:'ctg',ctg:'tg'};
+const LTR=['А','Б','В','Г','Д'];
+const INP={};
+function tval(fn,deg){const r=deg*PI/180,s=Math.sin(r),c=Math.cos(r);if(fn==='sin')return s;if(fn==='cos')return c;if(fn==='tg')return Math.abs(c)<1e-9?null:s/c;return Math.abs(s)<1e-9?null:c/s}
+function trigX(fn,deg){const v=tval(fn,deg);return v===null?null:exactNum(v)}
+function radG(d){if(Math.abs(d)<1e-12)return '0';let p=Math.round(d*2),q=360;const g=gcd(p,q);p/=g;q/=g;const sg=p<0?MN:'';p=Math.abs(p);const num=(p===1?'':p)+'π';return q===1?sg+num:`${sg}{${num}|${q}}`}
+const degT=d=>(d<0?MN:'')+String(+Math.abs(d).toFixed(4)).replace('.',',')+'°';
+const angU=(d,u)=>u==='rad'?radG(d):degT(d);
+const paren=t=>String(t)[0]===MN?'('+t+')':t;
+function fa(fn,arg,pw){const a=String(arg);return fn+(pw?`<sup>${pw}</sup>`:'')+(a[0]===MN||/ [+−] /.test(a)?`(${a})`:' '+a)}
+function toFrac(v){for(let q=1;q<=900;q++){const p=Math.round(v*q);if(Math.abs(p/q-v)<1e-9)return [p,q]}return null}
+function frT(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;if(q===1)return (p<0?MN:'')+Math.abs(p);return `${p<0?MN:''}{${Math.abs(p)}|${q}}`}
+function numT(v,style){
+  if(Math.abs(v-Math.round(v))<1e-9){const r=Math.round(v);return (r<0?MN:'')+Math.abs(r)}
+  if(style==='dec')return (v<0?MN:'')+Math.abs(v).toFixed(4).replace(/0+$/,'').replace('.',',');
+  const f=toFrac(v);return f?frT(f[0],f[1]):(v<0?MN:'')+Math.abs(v).toFixed(3).replace('.',',');
+}
+function parseNum(s){
+  s=String(s||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'.');
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m){const b=Number(m[2]);return b?Number(m[1])/b:NaN}
+  return /^-?\d+(?:\.\d+)?$/.test(s)?Number(s):NaN;
+}
+function uniq(a){const r=[];a.forEach(x=>{if(x!==undefined&&x!==null&&!r.includes(x))r.push(x)});return r}
+function mkMC(cor,ds,pri=[]){const d=uniq([...pri,...shuffle(ds)]).filter(x=>x!==cor).slice(0,4);const opts=shuffle([cor,...d]);return {opts,ans:opts.indexOf(cor)}}
+function numDistract(v,style){return [-v,v+1,v-1,2*v,v/2,v+.5,v-.5,1-v,v+2,3*v,-2*v,v+.25].filter(x=>Math.abs(x-v)>1e-9).map(x=>numT(x,style))}
+function valsMC(t,fn){const pool=(fn==='tg'||fn==='ctg')?VALSTG:VALS9.map(x=>x.t);return mkMC(t,pool,[flip(t)])}
+const Q=['I','II','III','IV'];
+const quadOf=d=>{const m=mod(d,360);return m<90?0:m<180?1:m<270?2:3};
+const BR={90:'{π|2}',180:'π',270:'{3π|2}',360:'2π'};
+const Bs=(B,u)=>u==='rad'?BR[B]:B+'°';
+const U=()=>Math.random()<.5?'deg':'rad';
+function kil(n){const a=n%10,b=n%100;if(a===1&&b!==11)return 'повне коло';if(a>=2&&a<=4&&(b<12||b>14))return 'повні кола';return 'повних кіл'}
+
+/* ---------- генератори завдань ---------- */
+const G={};
+G.d2r=()=>{
+  const L=[];for(let d=-720;d<=720;d+=15)if(d)L.push(d);[18,36,54,72,20,40,80,100,140,160,10,108].forEach(x=>L.push(x));
+  const d=pick(L),g=gcd(d,180);
+  const ds=[d+15,d-15,d+30,d-30,2*d,180-d,-d,d+180,d-180].filter(x=>x).map(x=>rad(x));if(d%2===0)ds.push(rad(d/2));
+  return {topic:'Градуси → радіани',q:`Запишіть кут <b>${degT(d)}</b> у радіанах.`,...mkMC(rad(d),ds,[rad(-d)]),num:null,
+    steps:['Щоб перевести градуси в радіани, множимо на {π|180}.',`${degT(d)} = ${paren((d<0?MN:'')+Math.abs(d))}·{π|180} = ${d<0?MN:''}{${Math.abs(d)}π|180}.`,`Скорочуємо дріб на ${g}: ${degT(d)} = ${rad(d)}.`]};
+};
+G.r2d=()=>{
+  const L=[];for(let d=-540;d<=720;d+=15)if(d&&(d%30===0||d%45===0||Math.random()<.35))L.push(d);
+  const d=pick(L),g=gcd(d,180),p=d/g,q=180/g;
+  const ds=[d+30,d-30,2*d,-d,180-d,d+90,d+180].filter(x=>x!==d).map(degT);if(d%2===0)ds.push(degT(d/2));
+  const mid=q===1?`${p}·180°`:`${p<0?MN:''}{${Math.abs(p)}·180°|${q}}`;
+  return {topic:'Радіани → градуси',q:`Запишіть у градусах кут <b>${rad(d)}</b>.`,...mkMC(degT(d),ds),num:d,unit:'°',
+    steps:['Щоб перевести радіани в градуси, замість π підставляємо 180° (тобто множимо на {180°|π}).',`${rad(d)} = ${mid} = ${degT(d)}.`]};
+};
+G.circD2R=()=>{
+  const d=pick(ANG.filter(x=>x)),g=gcd(d,180);
+  return {topic:'Градуси → радіани (на колі)',q:`Точка на колі відповідає куту <b>${d}°</b>. Скільки це радіан?`,circ:d,clab:{deg:[d]},...mkMC(rad(d),ANG.filter(x=>x).map(rad)),num:null,
+    steps:['Щоб перевести градуси в радіани, множимо на {π|180}.',`${d}° = ${d}·{π|180} = {${d}π|180}.`,`Скорочуємо дріб на ${g}: ${d}° = ${rad(d)}.`]};
+};
+G.circR2D=()=>{
+  const d=pick(ANG.filter(x=>x)),g=gcd(d,180),p=d/g,q=180/g,pp=p===1?'':p;
+  const mid=q===1?`${pp}·180°`:`{${pp}·180°|${q}}`;
+  return {topic:'Радіани → градуси (на колі)',q:`Точка на колі відповідає куту <b>${rad(d)}</b>. Скільки це градусів?`,circ:d,clab:{rad:[d]},...mkMC(degT(d),ANG.filter(x=>x).map(degT)),num:null,
+    steps:['Щоб перевести радіани в градуси, замість π підставляємо 180°.',`${rad(d)} = ${mid} = ${d}°.`]};
+};
+const RAT=[],IRR=[],ALLV=[];
+[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330].forEach(d=>FN2.forEach(fn=>{const e=trigX(fn,d);if(!e)return;const it={fn,d,e};ALLV.push(it);(e.t.includes('√')?IRR:RAT).push(it)}));
+G.val=()=>{
+  for(let g=0;g<400;g++){
+    const u=U(),n=Math.random()<.3?3:2,terms=[];
+    for(let i=0;i<n;i++){
+      const ty=pick(['r','r','i','s']);let it,c,txt,val,step;
+      if(ty==='r'){it=pick(RAT);c=pick([1,2,3,4,6]);val=c*it.e.v;txt=`${c===1?'':c}${fa(it.fn,angU(it.d,u))}`;step=c===1?`${txt} = ${it.e.t}`:`${txt} = ${c}·${paren(it.e.t)} = ${numT(val)}`}
+      else if(ty==='i'){it=pick(IRR);const k=it.e.t.includes('√[2]')?2:3;c=pick([1,2,3,4]);val=c*Math.sqrt(k)*it.e.v;txt=`${c===1?'':c}√[${k}] ${fa(it.fn,angU(it.d,u))}`;step=`${txt} = ${c===1?'':c}√[${k}]·${paren(it.e.t)} = ${numT(val)}`}
+      else{it=pick(ALLV.filter(x=>x.e.v!==0));c=pick([1,2,4]);val=c*it.e.v*it.e.v;txt=`${c===1?'':c}${fa(it.fn,angU(it.d,u),2)}`;step=`${txt} = ${c===1?'':c+'·'}(${it.e.t})<sup>2</sup> = ${numT(val)}`}
+      terms.push({txt,val,step,sg:i===0?1:pick([1,-1])});
+    }
+    const tot=terms.reduce((s,t)=>s+t.sg*t.val,0),f=toFrac(tot);
+    if(!f||f[1]>4||Math.abs(tot)>12)continue;
+    if(terms.some(t=>Math.abs(t.val)<1e-9)&&Math.random()<.8)continue;
+    const expr=terms.map((t,i)=>(i?(t.sg>0?' + ':' − '):'')+t.txt).join('');
+    const sum=terms.map((t,i)=>{const v=numT(t.val);if(!i)return v;return (t.sg>0?' + ':' − ')+paren(v)}).join('');
+    return {topic:'Обчислення значень',q:`Обчисліть: <b>${expr}</b>`,num:tot,style:'frac',steps:['Знаходимо значення кожного доданка:',...terms.map(t=>t.step+'.'),`Отже, ${sum} = ${numT(tot)}.`]};
+  }
+};
+G.big=()=>{
+  for(;;){
+    const fn=pick(FN2),base=pick(ANG),per=(fn==='tg'||fn==='ctg')?180:360,k=pick([-3,-2,-1,1,2,3,4]),a=base+per*k,u=U();
+    const e=trigX(fn,base);if(!e||Math.abs(a)>1500)continue;
+    const perU=u==='rad'?(per===360?'2π':'π'):per+'°';
+    const t={topic:'Великі кути',q:`Обчисліть: <b>${fa(fn,angU(a,u))}</b>`,...valsMC(e.t,fn),num:e.t.includes('√')?null:e.v,style:'frac',
+      steps:[`Період функції y = ${fn} x дорівнює ${per===360?'360° (2π)':'180° (π)'}: цілі періоди можна відкидати.`,`${angU(a,u)} ${k>0?'−':'+'} ${Math.abs(k)===1?'':Math.abs(k)+'·'}${perU} = ${angU(base,u)}.`,`${fa(fn,angU(a,u))} = ${fa(fn,angU(base,u))} = ${e.t}.`]};
+    return t;
+  }
+};
+const PAR=[
+ ['x<sup>2</sup> cos x','e','(−x)<sup>2</sup> cos(−x) = x<sup>2</sup> cos x'],
+ ['x<sup>3</sup> + sin x','o','(−x)<sup>3</sup> + sin(−x) = −x<sup>3</sup> − sin x = −(x<sup>3</sup> + sin x)'],
+ ['sin x · cos x','o','sin(−x) · cos(−x) = −sin x · cos x'],
+ ['x sin x','e','(−x) · sin(−x) = (−x)(−sin x) = x sin x'],
+ ['x + cos x','n','−x + cos(−x) = −x + cos x'],
+ ['x<sup>2</sup> tg x','o','(−x)<sup>2</sup> tg(−x) = −x<sup>2</sup> tg x'],
+ ['sin<sup>2</sup>x','e','sin<sup>2</sup>(−x) = (−sin x)<sup>2</sup> = sin<sup>2</sup>x'],
+ ['|x| + cos 2x','e','|−x| + cos(−2x) = |x| + cos 2x'],
+ ['{ctg x|x}','e','{ctg(−x)|−x} = {−ctg x|−x} = {ctg x|x}'],
+ ['sin x + cos x','n','sin(−x) + cos(−x) = −sin x + cos x'],
+ ['x<sup>4</sup> − cos x','e','(−x)<sup>4</sup> − cos(−x) = x<sup>4</sup> − cos x'],
+ ['x + tg x','o','−x + tg(−x) = −x − tg x = −(x + tg x)'],
+ ['sin x + 1','n','sin(−x) + 1 = −sin x + 1'],
+ ['cos 3x − x<sup>2</sup>','e','cos(−3x) − (−x)<sup>2</sup> = cos 3x − x<sup>2</sup>'],
+ ['x cos x','o','(−x) · cos(−x) = −x cos x'],
+ ['tg x · sin x','e','tg(−x) · sin(−x) = (−tg x)(−sin x) = tg x · sin x'],
+ ['ctg x + x<sup>3</sup>','o','ctg(−x) + (−x)<sup>3</sup> = −ctg x − x<sup>3</sup> = −(ctg x + x<sup>3</sup>)'],
+ ['x<sup>2</sup> + sin x','n','(−x)<sup>2</sup> + sin(−x) = x<sup>2</sup> − sin x'],
+ ['{sin x|x}','e','{sin(−x)|−x} = {−sin x|−x} = {sin x|x}'],
+ ['cos x · ctg x','o','cos(−x) · ctg(−x) = cos x · (−ctg x) = −cos x · ctg x'],
+ ['(x − 1) cos x','n','(−x − 1) cos(−x) = −(x + 1) cos x'],
+ ['tg<sup>2</sup>x + 3','e','tg<sup>2</sup>(−x) + 3 = (−tg x)<sup>2</sup> + 3 = tg<sup>2</sup>x + 3'],
+ ['sin 2x − x','o','sin(−2x) − (−x) = −sin 2x + x = −(sin 2x − x)'],
+ ['cos x − tg x','n','cos(−x) − tg(−x) = cos x + tg x']];
+let lastPar=-1;
+G.parity=()=>{
+  let i;do{i=rnd(0,PAR.length-1)}while(i===lastPar);lastPar=i;
+  const [ex,ty,ln]=PAR[i],dom=/ctg|tg|\|x$|\{[^|]*\|x\}/.test(ex)&&!/^\|x\|/.test(ex);
+  const concl={e:'y(−x) = y(x), отже, функція <b>парна</b>.',o:'y(−x) = −y(x), отже, функція <b>непарна</b>.',n:'y(−x) ≠ y(x) і y(−x) ≠ −y(x), отже, функція <b>ні парна, ні непарна</b>.'}[ty];
+  return {topic:'Парність функції',q:`Визначте, чи є функція <b>y = ${ex}</b> парною або непарною.`,opts:['парна','непарна','ні парна, ні непарна'],ans:{e:0,o:1,n:2}[ty],num:null,fixed:true,
+    steps:[dom?'Область визначення симетрична відносно нуля (разом із кожним x до неї входить і −x).':'Область визначення: x ∈ R — вона симетрична відносно нуля.',`Знаходимо y(−x): y(−x) = ${ln}.`,concl]};
+};
+const PSPEC=[
+ ['sin<sup>2</sup>x','π',['sin<sup>2</sup>x = {1 − cos 2x|2} (формула пониження степеня).','Період функції cos 2x: 2π : 2 = π.','Отже, T = π.']],
+ ['cos<sup>2</sup>x','π',['cos<sup>2</sup>x = {1 + cos 2x|2} (формула пониження степеня).','Період функції cos 2x: 2π : 2 = π.','Отже, T = π.']],
+ ['sin x cos x','π',['sin x cos x = {1|2} sin 2x (формула синуса подвійного аргументу).','Період функції sin 2x: 2π : 2 = π.','Отже, T = π.']],
+ ['|sin x|','π',['Модуль відображає частини графіка під віссю x угору, тому «хвилі» повторюються через π.','Перевірка: |sin(x + π)| = |−sin x| = |sin x|.','Отже, T = π.']],
+ ['|cos x|','π',['Модуль відображає частини графіка під віссю x угору, тому «хвилі» повторюються через π.','Перевірка: |cos(x + π)| = |−cos x| = |cos x|.','Отже, T = π.']],
+ ['sin 2x + cos 3x','2π',['Період sin 2x: T<sub>1</sub> = {2π|2} = π.','Період cos 3x: T<sub>2</sub> = {2π|3}.','Період суми — найменше число, яке ціле число разів містить і T<sub>1</sub>, і T<sub>2</sub>: 2π = 2·π = 3·{2π|3}.','Отже, T = 2π.']],
+ ['tg 2x + sin 4x','{π|2}',['Період tg 2x: T<sub>1</sub> = {π|2}.','Період sin 4x: T<sub>2</sub> = {2π|4} = {π|2}.','Періоди однакові, отже, T = {π|2}.']],
+ ['cos 4x − ctg 6x','{π|2}',['Період cos 4x: T<sub>1</sub> = {2π|4} = {π|2}.','Період ctg 6x: T<sub>2</sub> = {π|6}.','{π|2} = 3·{π|6}, тому спільний період T = {π|2}.']]];
+function piF(n,d){const g=gcd(n,d);n/=g;d/=g;return d===1?(n===1?'π':n+'π'):`{${n===1?'':n}π|${d}}`}
+G.period=()=>{
+  if(Math.random()<.25){const [ex,T,st]=pick(PSPEC);return {topic:'Період функції',q:`Знайдіть найменший додатний період функції <b>y = ${ex}</b>.`,...mkMC(T,['π','2π','{π|2}','4π','{π|3}','{2π|3}','{π|4}','3π']),num:null,steps:st}}
+  const fn=pick(FN2),[p,q]=pick([[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[1,3],[1,4],[2,3],[3,4],[3,2],[2,5],[5,2]]),neg=Math.random()<.2;
+  const A=pick(['','','2','3',MN,'{1|2} ',MN+'4']),b=pick(['','',' + {π|4}',' − {π|3}',' + {π|6}',' − 1']),c=pick(['','',' + 1',' − 3',' + 2']);
+  const kx=q===1?(p===1?'x':p+'x'):(p===1?`{x|${q}}`:`{${p}x|${q}}`);
+  const arg=(neg?MN:'')+kx+b,part=(b||neg||q>1)?`(${arg})`:' '+arg;
+  const T0=(fn==='sin'||fn==='cos')?2:1,T0o=3-T0,T=piF(T0*q,p);
+  const ds=[piF(T0*p,q),piF(T0o*q,p),piF(T0o*p,q),piF(T0*q,2*p),piF(2*T0*q,p),'2π','π'];
+  const kT=(neg?MN:'')+(q===1?p:`{${p}|${q}}`),absK=q===1?p:`{${p}|${q}}`;
+  const calc=q===1?`${piF(T0,1)} : ${p} = ${T}`:`${piF(T0,1)} : {${p}|${q}} = ${piF(T0,1)} · {${q}|${p}} = ${T}`;
+  return {topic:'Період функції',q:`Знайдіть найменший додатний період функції <b>y = ${A}${fn}${part}${c}</b>.`,...mkMC(T,ds,[piF(T0*p,q)]),num:null,
+    steps:[`Основний період функції y = ${fn} x: T<sub>0</sub> = ${piF(T0,1)}.`,'Для функції y = A·f(kx + b) + c період T = T<sub>0</sub> : |k|. Числа A, b і c на період не впливають.',`Тут k = ${kT}, |k| = ${absK}, тому T = ${calc}.`]};
+};
+/* формули зведення */
+function redInfo(fn,B,s){const th=B+s*30,q=quadOf(th),pos=tval(fn,th)>0,ch=B%180===90,g=ch?CO[fn]:fn;return {q,pos,ch,g}}
+function redSteps(fn,B,s,u,al='α',num=false){
+  const I=redInfo(fn,B,s),Bt=Bs(B,u),arg=`${Bt} ${s>0?'+':'−'} ${al}`;
+  return {I,arg,steps:[
+    num?`${al} — гострий кут, тому кут ${arg} лежить у ${Q[I.q]} чверті.`:`Вважаємо кут α гострим. Тоді кут ${arg} лежить у ${Q[I.q]} чверті.`,
+    `У ${Q[I.q]} чверті ${fn} ${I.pos?'додатний':'від\'ємний'}, тому перед результатом ставимо знак «${I.pos?'+':MN}».`,
+    I.ch?`${Bt} лежить на вертикальній осі: «киваємо головою» вгору-вниз («так»), назва функції змінюється: ${fn} → ${CO[fn]}.`:`${Bt} лежить на горизонтальній осі: «хитаємо головою» вліво-вправо («ні»), назва функції не змінюється.`,
+    `Отже, ${fa(fn,arg)} = ${I.pos?'':MN}${fa(I.g,al)}.`]};
+}
+G.redSym=()=>{
+  const fn=pick(FN2),B=pick([90,180,270,360]),s=(B===360?-1:pick([1,-1])),u=U();
+  const R=redSteps(fn,B,s,u),cor=(R.I.pos?'':MN)+R.I.g+' α',oth=R.I.ch?fn:CO[fn];
+  const all=[];FN2.forEach(g=>{all.push(g+' α');all.push(MN+g+' α')});
+  return {topic:'Формули зведення',q:`Спростіть за формулами зведення: <b>${fa(fn,R.arg)}</b>`,...mkMC(cor,all,[flip(cor),oth+' α',MN+oth+' α']),num:null,steps:R.steps};
+};
+const REDA=[120,135,150,210,225,240,300,315,330];
+function redOf(a){const reps=[90,180,270,360].map(B=>({B,al:Math.abs(a-B),s:Math.sign(a-B)})).filter(r=>[30,45,60].includes(r.al));return pick(reps)}
+G.redNum=()=>{
+  const fn=pick(FN2),a=pick(REDA),u=U(),e=trigX(fn,a),r=redOf(a),al=angU(r.al,u),R=redSteps(fn,r.B,r.s,u,al,true);
+  const v=trigX(R.I.g,r.al);
+  return {topic:'Формули зведення',q:`Обчисліть за допомогою формул зведення: <b>${fa(fn,angU(a,u))}</b>`,...valsMC(e.t,fn),num:e.t.includes('√')?null:e.v,style:'frac',
+    steps:[`Запишемо ${angU(a,u)} = ${R.arg}.`,...R.steps.slice(0,3),`${fa(fn,angU(a,u))} = ${fa(fn,R.arg)} = ${R.I.pos?'':MN}${fa(R.I.g,al)} = ${R.I.pos?v.t:flip(v.t)}.`]};
+};
+G.redExpr=()=>{
+  const RR=[];REDA.forEach(a=>FN2.forEach(fn=>{const e=trigX(fn,a);if(e&&!e.t.includes('√'))RR.push({fn,a,e})}));
+  for(;;){
+    const u=U(),t1=pick(RR),t2=pick(RR),c1=pick([1,1,2,4]),c2=pick([1,1,2,3]),sg=pick([1,-1]);
+    if(t1===t2)continue;
+    const tot=c1*t1.e.v+sg*c2*t2.e.v;
+    const line=(t,c)=>{const r=redOf(t.a),al=angU(r.al,u),I=redInfo(t.fn,r.B,r.s);return `${fa(t.fn,angU(t.a,u))} = ${fa(t.fn,`${Bs(r.B,u)} ${r.s>0?'+':'−'} ${al}`)} = ${I.pos?'':MN}${fa(I.g,al)} = ${t.e.t}.`};
+    const tx=(t,c)=>`${c===1?'':c}${fa(t.fn,angU(t.a,u))}`;
+    const sum=`${c1===1?'':c1+'·'}${paren(t1.e.t)} ${sg>0?'+':'−'} ${c2===1?'':c2+'·'}${paren(t2.e.t)} = ${numT(tot)}`;
+    return {topic:'Формули зведення',q:`Обчисліть: <b>${tx(t1,c1)} ${sg>0?'+':'−'} ${tx(t2,c2)}</b>`,num:tot,style:'frac',steps:['Зводимо кожен доданок до гострого кута:',line(t1),line(t2),`Отже, ${sum}.`]};
+  }
+};
+/* основні тотожності */
+const TRI=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]];
+const IV=['(0; {π|2})','({π|2}; π)','(π; {3π|2})','({3π|2}; 2π)'];
+const fracDs=(p,q,extra=[])=>uniq([[-p,q],[q,p],[-q,p],...extra].map(([a,b])=>frT(a,b)));
+G.basicFind=()=>{
+  let [a,b,c]=pick(TRI);if(Math.random()<.5)[a,b]=[b,a];
+  const q=rnd(0,3),S=(q<2?1:-1)*a,C=((q===0||q===3)?1:-1)*b,giv=pick(['sin','cos']),oth=giv==='sin'?'cos':'sin',ask=pick([oth,oth,'tg','ctg']);
+  const gv=giv==='sin'?S:C,ov=giv==='sin'?C:S;
+  const ans={sin:[S,c],cos:[C,c],tg:[S,C],ctg:[C,S]}[ask];
+  const steps=[`${oth}<sup>2</sup>α = 1 − ${giv}<sup>2</sup>α = 1 − (${frT(gv,c)})<sup>2</sup> = 1 − {${gv*gv}|${c*c}} = {${ov*ov}|${c*c}}.`,
+    `${oth} α = ±{${Math.abs(ov)}|${c}}. Кут α ∈ ${IV[q]} (${Q[q]} чверть), де ${oth} α ${ov>0?'&gt; 0':'&lt; 0'}, тому ${oth} α = ${frT(ov,c)}.`];
+  if(ask==='tg')steps.push(`tg α = {sin α|cos α} = ${frT(S,c)} : ${paren(frT(C,c))} = ${frT(S,C)}.`);
+  if(ask==='ctg')steps.push(`ctg α = {cos α|sin α} = ${frT(C,c)} : ${paren(frT(S,c))} = ${frT(C,S)}.`);
+  return {topic:'Основні тотожності',q:`Знайдіть <b>${ask} α</b>, якщо ${giv} α = ${frT(gv,c)} і α ∈ ${IV[q]}.`,...mkMC(frT(...ans),fracDs(ans[0],ans[1],[[ov,c],[-ov,c],[gv,c]])),num:ans[0]/ans[1],style:'frac',steps};
+};
+G.basicTg=()=>{
+  let [a,b,c]=pick(TRI);if(Math.random()<.5)[a,b]=[b,a];
+  const q=rnd(0,3),S=(q<2?1:-1)*a,C=((q===0||q===3)?1:-1)*b,tg=frT(S,C),ask=pick(['cos','sin','ctg']);
+  const st=[`1 + tg<sup>2</sup>α = {1|cos<sup>2</sup>α}, тому cos<sup>2</sup>α = 1 : (1 + tg<sup>2</sup>α).`,`1 + tg<sup>2</sup>α = 1 + {${a*a}|${b*b}} = {${c*c}|${b*b}}, тому cos<sup>2</sup>α = {${b*b}|${c*c}}.`];
+  let ans,lab;
+  if(ask==='cos'){ans=[b*b,c*c];lab='cos<sup>2</sup>α'}
+  else if(ask==='sin'){ans=[a*a,c*c];lab='sin<sup>2</sup>α';st.push(`sin<sup>2</sup>α = 1 − cos<sup>2</sup>α = 1 − {${b*b}|${c*c}} = {${a*a}|${c*c}}.`)}
+  else{ans=[C,S];lab='ctg α';st.length=0;st.push('tg α · ctg α = 1, тому ctg α = {1|tg α}.',`ctg α = 1 : ${paren(tg)} = ${frT(C,S)}.`)}
+  return {topic:'Основні тотожності',q:`Знайдіть <b>${lab}</b>, якщо tg α = ${tg} і α ∈ ${IV[q]}.`,...mkMC(frT(...ans),fracDs(ans[0],ans[1],[[a*a,b*b],[b,c],[a,c]])),num:ans[0]/ans[1],style:'frac',steps:st};
+};
+const SIMP={
+ basic:[
+  ['1 − cos<sup>2</sup>α','sin<sup>2</sup>α',['cos<sup>2</sup>α','1','−sin<sup>2</sup>α','tg<sup>2</sup>α'],['З тотожності sin<sup>2</sup>α + cos<sup>2</sup>α = 1 маємо 1 − cos<sup>2</sup>α = sin<sup>2</sup>α.']],
+  ['(1 − sin α)(1 + sin α)','cos<sup>2</sup>α',['sin<sup>2</sup>α','1','1 − sin α','−cos<sup>2</sup>α'],['(1 − sin α)(1 + sin α) = 1 − sin<sup>2</sup>α (різниця квадратів).','1 − sin<sup>2</sup>α = cos<sup>2</sup>α.']],
+  ['cos<sup>2</sup>α (1 + tg<sup>2</sup>α)','1',['cos<sup>2</sup>α','sin<sup>2</sup>α','{1|cos<sup>2</sup>α}','tg<sup>2</sup>α'],['1 + tg<sup>2</sup>α = {1|cos<sup>2</sup>α}.','cos<sup>2</sup>α · {1|cos<sup>2</sup>α} = 1.']],
+  ['tg α · ctg α − cos<sup>2</sup>α','sin<sup>2</sup>α',['cos<sup>2</sup>α','0','−cos<sup>2</sup>α','1 + cos<sup>2</sup>α'],['tg α · ctg α = 1.','1 − cos<sup>2</sup>α = sin<sup>2</sup>α.']],
+  ['sin<sup>2</sup>α + cos<sup>2</sup>α + ctg<sup>2</sup>α','{1|sin<sup>2</sup>α}',['{1|cos<sup>2</sup>α}','1 + ctg α','ctg<sup>2</sup>α','2'],['sin<sup>2</sup>α + cos<sup>2</sup>α = 1.','1 + ctg<sup>2</sup>α = {1|sin<sup>2</sup>α}.']],
+  ['tg α · cos α','sin α',['cos α','ctg α','1','sin<sup>2</sup>α'],['tg α = {sin α|cos α}.','{sin α|cos α} · cos α = sin α.']],
+  ['{1|cos<sup>2</sup>α} − 1','tg<sup>2</sup>α',['ctg<sup>2</sup>α','sin<sup>2</sup>α','1','cos<sup>2</sup>α'],['{1|cos<sup>2</sup>α} = 1 + tg<sup>2</sup>α.','1 + tg<sup>2</sup>α − 1 = tg<sup>2</sup>α.']],
+  ['sin<sup>4</sup>α − cos<sup>4</sup>α + cos<sup>2</sup>α','sin<sup>2</sup>α',['cos<sup>2</sup>α','1','0','2sin<sup>2</sup>α'],['sin<sup>4</sup>α − cos<sup>4</sup>α = (sin<sup>2</sup>α − cos<sup>2</sup>α)(sin<sup>2</sup>α + cos<sup>2</sup>α) = sin<sup>2</sup>α − cos<sup>2</sup>α.','sin<sup>2</sup>α − cos<sup>2</sup>α + cos<sup>2</sup>α = sin<sup>2</sup>α.']],
+  ['{sin<sup>2</sup>α|1 − cos α}','1 + cos α',['1 − cos α','cos α','sin α','1 + sin α'],['sin<sup>2</sup>α = 1 − cos<sup>2</sup>α = (1 − cos α)(1 + cos α).','Скорочуємо дріб на (1 − cos α): отримуємо 1 + cos α.']]],
+ dbl:[
+  ['{sin 2α|2 sin α}','cos α',['sin α','2 cos α','{1|2}','tg α'],['sin 2α = 2 sin α cos α.','{2 sin α cos α|2 sin α} = cos α.']],
+  ['(sin α + cos α)<sup>2</sup> − 1','sin 2α',['cos 2α','0','2 sin α','−sin 2α'],['(sin α + cos α)<sup>2</sup> = sin<sup>2</sup>α + 2 sin α cos α + cos<sup>2</sup>α = 1 + 2 sin α cos α.','1 + 2 sin α cos α − 1 = 2 sin α cos α = sin 2α.']],
+  ['cos<sup>4</sup>α − sin<sup>4</sup>α','cos 2α',['sin 2α','1','−cos 2α','cos<sup>2</sup>2α'],['cos<sup>4</sup>α − sin<sup>4</sup>α = (cos<sup>2</sup>α − sin<sup>2</sup>α)(cos<sup>2</sup>α + sin<sup>2</sup>α).','= (cos<sup>2</sup>α − sin<sup>2</sup>α)·1 = cos 2α.']],
+  ['{sin 2α|1 + cos 2α}','tg α',['ctg α','sin α','tg 2α','cos α'],['sin 2α = 2 sin α cos α; 1 + cos 2α = 2cos<sup>2</sup>α.','{2 sin α cos α|2cos<sup>2</sup>α} = {sin α|cos α} = tg α.']],
+  ['{1 − cos 2α|sin 2α}','tg α',['ctg α','cos α','tg 2α','sin α'],['1 − cos 2α = 2sin<sup>2</sup>α; sin 2α = 2 sin α cos α.','{2sin<sup>2</sup>α|2 sin α cos α} = {sin α|cos α} = tg α.']],
+  ['{cos 2α|cos α − sin α}','cos α + sin α',['cos α − sin α','1','cos 2α','sin α − cos α'],['cos 2α = cos<sup>2</sup>α − sin<sup>2</sup>α = (cos α − sin α)(cos α + sin α).','Скорочуємо на (cos α − sin α): отримуємо cos α + sin α.']],
+  ['(cos α − sin α)<sup>2</sup>','1 − sin 2α',['1 + sin 2α','cos 2α','1','1 − cos 2α'],['(cos α − sin α)<sup>2</sup> = cos<sup>2</sup>α − 2 sin α cos α + sin<sup>2</sup>α.','= 1 − 2 sin α cos α = 1 − sin 2α.']]],
+ low:[
+  ['{1 + cos 2α|2}','cos<sup>2</sup>α',['sin<sup>2</sup>α','cos α','1','cos 2α'],['Формула пониження степеня: cos<sup>2</sup>α = {1 + cos 2α|2}.']],
+  ['{1 − cos 2α|2}','sin<sup>2</sup>α',['cos<sup>2</sup>α','sin α','0','−sin<sup>2</sup>α'],['Формула пониження степеня: sin<sup>2</sup>α = {1 − cos 2α|2}.']],
+  ['{1 − cos 2α|1 + cos 2α}','tg<sup>2</sup>α',['ctg<sup>2</sup>α','tg α','−1','cos 2α'],['1 − cos 2α = 2sin<sup>2</sup>α; 1 + cos 2α = 2cos<sup>2</sup>α.','{2sin<sup>2</sup>α|2cos<sup>2</sup>α} = tg<sup>2</sup>α.']],
+  ['2sin<sup>2</sup>α + cos 2α','1',['cos<sup>2</sup>α','2','sin<sup>2</sup>α','0'],['2sin<sup>2</sup>α = 1 − cos 2α.','1 − cos 2α + cos 2α = 1.']],
+  ['{1 − cos 2α|2 sin α}','sin α',['cos α','2 sin α','sin 2α','{1|2}'],['1 − cos 2α = 2sin<sup>2</sup>α.','{2sin<sup>2</sup>α|2 sin α} = sin α.']],
+  ['{1 + cos 2α|2 cos α}','cos α',['sin α','2 cos α','cos 2α','1'],['1 + cos 2α = 2cos<sup>2</sup>α.','{2cos<sup>2</sup>α|2 cos α} = cos α.']]]};
+const simpGen=(key,topic)=>()=>{const [ex,a,ds,st]=pick(SIMP[key]);return {topic,q:`Спростіть вираз: <b>${ex}</b>`,...mkMC(a,ds),num:null,steps:st}};
+G.basicSimp=simpGen('basic','Основні тотожності');
+G.dblSimp=simpGen('dbl','Формули подвійного аргументу');
+G.lowSimp=simpGen('low','Формули пониження степеня');
+/* формули додавання */
+const AF={
+ 'sin+':{fn:'sin',sg:1,ex:(a,b)=>`sin ${a}° cos ${b}° + cos ${a}° sin ${b}°`,f:'sin(α + β) = sin α cos β + cos α sin β',T:[30,90,150,210]},
+ 'sin-':{fn:'sin',sg:-1,ex:(a,b)=>`sin ${a}° cos ${b}° − cos ${a}° sin ${b}°`,f:'sin(α − β) = sin α cos β − cos α sin β',T:[30,90,150]},
+ 'cos+':{fn:'cos',sg:1,ex:(a,b)=>`cos ${a}° cos ${b}° − sin ${a}° sin ${b}°`,f:'cos(α + β) = cos α cos β − sin α sin β',T:[60,90,120,180]},
+ 'cos-':{fn:'cos',sg:-1,ex:(a,b)=>`cos ${a}° cos ${b}° + sin ${a}° sin ${b}°`,f:'cos(α − β) = cos α cos β + sin α sin β',T:[60,90,120]},
+ 'tg+':{fn:'tg',sg:1,ex:(a,b)=>`{tg ${a}° + tg ${b}°|1 − tg ${a}° tg ${b}°}`,f:'tg(α + β) = {tg α + tg β|1 − tg α tg β}',T:[45,135]},
+ 'tg-':{fn:'tg',sg:-1,ex:(a,b)=>`{tg ${a}° − tg ${b}°|1 + tg ${a}° tg ${b}°}`,f:'tg(α − β) = {tg α − tg β|1 + tg α tg β}',T:[45,135]}};
+G.addCollapse=()=>{
+  for(;;){
+    const F=AF[pick(Object.keys(AF))],T=pick(F.T);let a,b;
+    if(F.sg>0){b=rnd(7,T-7);a=T-b}else{b=rnd(5,70);a=T+b}
+    if(a<=0||b<=0||a>=180||a%15===0||b%15===0||a===b||a===90||b===90)continue;
+    const e=trigX(F.fn,T);
+    return {topic:'Формули додавання',q:`Обчисліть: <b>${F.ex(a,b)}</b>`,num:e.v,style:'frac',steps:[`Вираз є правою частиною формули ${F.f}.`,`Отже, він дорівнює ${F.fn}(${a}° ${F.sg>0?'+':'−'} ${b}°) = ${F.fn} ${T}° = ${e.t}.`]};
+  }
+};
+const S62='{√[6] + √[2]|4}',S6M='{√[6] − √[2]|4}',S2M='{√[2] − √[6]|4}';
+const ADDX=[
+ ['sin',75,S62,['75° = 45° + 30°.','sin 75° = sin 45° cos 30° + cos 45° sin 30°','= {√[2]|2}·{√[3]|2} + {√[2]|2}·{1|2} = {√[6]|4} + {√[2]|4} = '+S62+'.']],
+ ['cos',75,S6M,['75° = 45° + 30°.','cos 75° = cos 45° cos 30° − sin 45° sin 30°','= {√[2]|2}·{√[3]|2} − {√[2]|2}·{1|2} = {√[6]|4} − {√[2]|4} = '+S6M+'.']],
+ ['sin',15,S6M,['15° = 45° − 30°.','sin 15° = sin 45° cos 30° − cos 45° sin 30°','= {√[6]|4} − {√[2]|4} = '+S6M+'.']],
+ ['cos',15,S62,['15° = 45° − 30°.','cos 15° = cos 45° cos 30° + sin 45° sin 30°','= {√[6]|4} + {√[2]|4} = '+S62+'.']],
+ ['sin',105,S62,['105° = 60° + 45°.','sin 105° = sin 60° cos 45° + cos 60° sin 45°','= {√[3]|2}·{√[2]|2} + {1|2}·{√[2]|2} = {√[6]|4} + {√[2]|4} = '+S62+'.']],
+ ['cos',105,S2M,['105° = 60° + 45°.','cos 105° = cos 60° cos 45° − sin 60° sin 45°','= {1|2}·{√[2]|2} − {√[3]|2}·{√[2]|2} = {√[2]|4} − {√[6]|4} = '+S2M+'.']],
+ ['tg',75,'2 + √[3]',['75° = 45° + 30°.','tg 75° = {tg 45° + tg 30°|1 − tg 45° tg 30°} = (1 + {√[3]|3}) : (1 − {√[3]|3}) = {3 + √[3]|3 − √[3]}.','Домножимо чисельник і знаменник на 3 + √[3]: {(3 + √[3])<sup>2</sup>|9 − 3} = {12 + 6√[3]|6} = 2 + √[3].']],
+ ['tg',15,'2 − √[3]',['15° = 45° − 30°.','tg 15° = {tg 45° − tg 30°|1 + tg 45° tg 30°} = (1 − {√[3]|3}) : (1 + {√[3]|3}) = {3 − √[3]|3 + √[3]}.','Домножимо чисельник і знаменник на 3 − √[3]: {(3 − √[3])<sup>2</sup>|9 − 3} = {12 − 6√[3]|6} = 2 − √[3].']]];
+G.addExact=()=>{
+  const [fn,d,a,st]=pick(ADDX),u=U();
+  return {topic:'Формули додавання',q:`Обчисліть: <b>${fa(fn,angU(d,u))}</b>${u==='rad'?` (${angU(d,u)} = ${d}°)`:''}`,...mkMC(a,[S62,S6M,S2M,'2 + √[3]','2 − √[3]','{√[3] + 1|2}','{√[6]|4}','−'+S62,'{√[3] − 1|2}']),num:null,steps:st};
+};
+G.addTriple=()=>{
+  const [a1,b1,c1]=pick(TRI),[a2,b2,c2]=pick(TRI),D=c1*c2;
+  const V={'sin(α + β)':[a1*b2+b1*a2,'sin α cos β + cos α sin β',`{${a1}|${c1}}·{${b2}|${c2}} + {${b1}|${c1}}·{${a2}|${c2}}`],
+   'sin(α − β)':[a1*b2-b1*a2,'sin α cos β − cos α sin β',`{${a1}|${c1}}·{${b2}|${c2}} − {${b1}|${c1}}·{${a2}|${c2}}`],
+   'cos(α + β)':[b1*b2-a1*a2,'cos α cos β − sin α sin β',`{${b1}|${c1}}·{${b2}|${c2}} − {${a1}|${c1}}·{${a2}|${c2}}`],
+   'cos(α − β)':[b1*b2+a1*a2,'cos α cos β + sin α sin β',`{${b1}|${c1}}·{${b2}|${c2}} + {${a1}|${c1}}·{${a2}|${c2}}`]};
+  const ask=pick(Object.keys(V)),[p,f,pr]=V[ask];
+  const ds=Object.values(V).map(x=>frT(x[0],D)).concat([frT(-p,D)]);
+  return {topic:'Формули додавання',q:`Відомо, що sin α = {${a1}|${c1}}, cos β = {${b2}|${c2}}, α і β — гострі кути. Знайдіть <b>${ask}</b>.`,...mkMC(frT(p,D),ds,[frT(-p,D)]),num:p/D,style:'frac',
+    steps:['α і β — гострі кути, тому cos α &gt; 0 і sin β &gt; 0.',`cos α = √[1 − sin<sup>2</sup>α] = √[1 − {${a1*a1}|${c1*c1}}] = {${b1}|${c1}}.`,`sin β = √[1 − cos<sup>2</sup>β] = √[1 − {${b2*b2}|${c2*c2}}] = {${a2}|${c2}}.`,`${ask} = ${f} = ${pr} = ${frT(p,D)}.`]};
+};
+/* подвійний аргумент */
+G.dblCollapse=()=>{
+  const ty=pick(['sc','c2','2c','1s','tg']),u=ty==='tg'?'deg':U();let a,ex,fn='cos',c=1,st;
+  if(ty==='sc'){c=pick([2,2,4]);a=c===4?pick([15,75,105,165]):pick([15,75,105,165,22.5,67.5]);fn='sin'}
+  else if(ty==='tg'){a=pick([22.5,67.5,15,75]);fn='tg'}
+  else a=pick([15,22.5,75,67.5,105,112.5]);
+  const A=angU(a,u),A2=angU(2*a,u),e=trigX(fn,2*a);
+  const val=c===4?2*e.v:e.v,vt=c===4?numT(val):e.t;
+  if(ty==='sc'){ex=`${c} sin ${A} cos ${A}`;st=['sin 2α = 2 sin α cos α.',c===4?`${ex} = 2·(2 sin ${A} cos ${A}) = 2 sin ${A2} = 2·${paren(e.t)} = ${vt}.`:`${ex} = sin ${A2} = ${vt}.`]}
+  if(ty==='c2'){ex=`cos<sup>2</sup> ${A} − sin<sup>2</sup> ${A}`;st=['cos 2α = cos<sup>2</sup>α − sin<sup>2</sup>α.',`${ex} = cos ${A2} = ${vt}.`]}
+  if(ty==='2c'){ex=`2cos<sup>2</sup> ${A} − 1`;st=['cos 2α = 2cos<sup>2</sup>α − 1.',`${ex} = cos ${A2} = ${vt}.`]}
+  if(ty==='1s'){ex=`1 − 2sin<sup>2</sup> ${A}`;st=['cos 2α = 1 − 2sin<sup>2</sup>α.',`${ex} = cos ${A2} = ${vt}.`]}
+  if(ty==='tg'){ex=`{2 tg ${A}|1 − tg<sup>2</sup> ${A}}`;st=['tg 2α = {2 tg α|1 − tg<sup>2</sup>α}.',`${ex} = tg ${A2} = ${vt}.`]}
+  const rational=!vt.includes('√');
+  const mc=c===4?mkMC(vt,numDistract(val,'frac')):valsMC(vt,fn);
+  return {topic:'Формули подвійного аргументу',q:`Обчисліть: <b>${ex}</b>`,...mc,num:rational?val:null,style:'frac',steps:st};
+};
+G.dblGiven=()=>{
+  const ty=pick(['s','c','tri','tg']);
+  if(ty==='s'||ty==='c'){
+    const d=pick([.1,.2,.3,.4,.5,.6,.7,.8,.9]),dt=numT(d,'dec'),d2=numT(d*d,'dec'),r=ty==='s'?1-2*d*d:2*d*d-1;
+    return {topic:'Формули подвійного аргументу',q:`Знайдіть <b>cos 2α</b>, якщо ${ty==='s'?'sin':'cos'} α = ${dt}.`,num:r,style:'dec',
+      steps:ty==='s'?['cos 2α = 1 − 2sin<sup>2</sup>α.',`cos 2α = 1 − 2·${dt}<sup>2</sup> = 1 − 2·${d2} = ${numT(r,'dec')}.`]:['cos 2α = 2cos<sup>2</sup>α − 1.',`cos 2α = 2·${dt}<sup>2</sup> − 1 = 2·${d2} − 1 = ${numT(r,'dec')}.`]};
+  }
+  if(ty==='tri'){
+    let [a,b,c]=pick(TRI);if(Math.random()<.5)[a,b]=[b,a];const q=pick([0,1]),C=q?-b:b;
+    return {topic:'Формули подвійного аргументу',q:`Знайдіть <b>sin 2α</b>, якщо sin α = {${a}|${c}} і α ∈ ${IV[q]}.`,num:2*a*C/(c*c),style:'frac',
+      steps:[`cos<sup>2</sup>α = 1 − {${a*a}|${c*c}} = {${b*b}|${c*c}}; α у ${Q[q]} чверті, тому cos α = ${frT(C,c)}.`,'sin 2α = 2 sin α cos α.',`sin 2α = 2·{${a}|${c}}·${paren(frT(C,c))} = ${frT(2*a*C,c*c)}.`]};
+  }
+  const [p,q]=pick([[2,1],[3,1],[1,2],[1,3],[3,4],[4,3]]),t=p/q,r=2*t/(1-t*t),f=toFrac(r);
+  return {topic:'Формули подвійного аргументу',q:`Знайдіть <b>tg 2α</b>, якщо tg α = ${frT(p,q)}.`,num:r,style:'frac',
+    steps:['tg 2α = {2 tg α|1 − tg<sup>2</sup>α}.',`2 tg α = ${frT(2*p,q)}; 1 − tg<sup>2</sup>α = 1 − ${frT(p*p,q*q)} = ${frT(q*q-p*p,q*q)}.`,`tg 2α = ${frT(2*p,q)} : ${paren(frT(q*q-p*p,q*q))} = ${frT(f[0],f[1])}.`]};
+};
+/* пониження степеня */
+G.lowGiven=()=>{
+  const d=pick([-.8,-.6,-.4,-.2,.2,.4,.6,.8,.5,-.5]),dt=numT(d,'dec'),s=Math.random()<.5;
+  const r=s?(1-d)/2:(1+d)/2;
+  return {topic:'Формули пониження степеня',q:`Знайдіть <b>${s?'sin':'cos'}<sup>2</sup>α</b>, якщо cos 2α = ${dt}.`,num:r,style:'dec',
+    steps:[`${s?'sin':'cos'}<sup>2</sup>α = {1 ${s?'−':'+'} cos 2α|2}.`,`${s?'sin':'cos'}<sup>2</sup>α = (1 ${s?'−':'+'} ${paren(dt)}) : 2 = ${numT(s?1-d:1+d,'dec')} : 2 = ${numT(r,'dec')}.`]};
+};
+const LOWX=[['sin',15,'{2 − √[3]|4}'],['cos',15,'{2 + √[3]|4}'],['sin',75,'{2 + √[3]|4}'],['cos',75,'{2 − √[3]|4}'],['sin',22.5,'{2 − √[2]|4}'],['cos',22.5,'{2 + √[2]|4}'],['sin',67.5,'{2 + √[2]|4}'],['cos',67.5,'{2 − √[2]|4}']];
+G.lowExact=()=>{
+  const [fn,a,ans]=pick(LOWX),u=U(),s=fn==='sin'?'−':'+',cv=trigX('cos',2*a).t;
+  return {topic:'Формули пониження степеня',q:`Обчисліть: <b>${fa(fn,angU(a,u),2)}</b>`,...mkMC(ans,['{2 − √[3]|4}','{2 + √[3]|4}','{2 − √[2]|4}','{2 + √[2]|4}','{1 − √[3]|2}','{√[3]|4}','{2 − √[3]|2}']),num:null,
+    steps:[`${fn}<sup>2</sup>α = {1 ${s} cos 2α|2}.`,`${fa(fn,angU(a,u),2)} = (1 ${s} cos ${angU(2*a,u)}) : 2 = (1 ${s} ${paren(cv)}) : 2.`,`= ${(()=>{const m=cv.match(/^(−?)\{(.+)\|2\}$/),neg=(m[1]==='−')!==(s==='−');return `{2 ${neg?'−':'+'} ${m[2]}|2} : 2 = {2 ${neg?'−':'+'} ${m[2]}|4}`})()}.`]};
+};
+G.lowExpr=()=>{
+  const a=pick([12,17,23,35,40,50,65,70,75,15,22.5]),A=degT(a),A2=degT(2*a);
+  const L=[
+   [`2cos<sup>2</sup> ${A} − cos ${A2}`,1,['2cos<sup>2</sup>α = 1 + cos 2α.',`2cos<sup>2</sup> ${A} − cos ${A2} = 1 + cos ${A2} − cos ${A2} = 1.`]],
+   [`2sin<sup>2</sup> ${A} + cos ${A2}`,1,['2sin<sup>2</sup>α = 1 − cos 2α.',`2sin<sup>2</sup> ${A} + cos ${A2} = 1 − cos ${A2} + cos ${A2} = 1.`]],
+   [`4sin<sup>2</sup> ${A} + 2cos ${A2}`,2,['4sin<sup>2</sup>α = 2·(1 − cos 2α) = 2 − 2cos 2α.',`4sin<sup>2</sup> ${A} + 2cos ${A2} = 2 − 2cos ${A2} + 2cos ${A2} = 2.`]],
+   [`6cos<sup>2</sup> ${A} − 3cos ${A2}`,3,['6cos<sup>2</sup>α = 3·(1 + cos 2α) = 3 + 3cos 2α.',`6cos<sup>2</sup> ${A} − 3cos ${A2} = 3 + 3cos ${A2} − 3cos ${A2} = 3.`]],
+   [`{1 − cos ${A2}|2sin<sup>2</sup> ${A}}`,1,['1 − cos 2α = 2sin<sup>2</sup>α.',`{1 − cos ${A2}|2sin<sup>2</sup> ${A}} = {2sin<sup>2</sup> ${A}|2sin<sup>2</sup> ${A}} = 1.`]]];
+  const [ex,v,st]=pick(L);
+  return {topic:'Формули пониження степеня',q:`Обчисліть: <b>${ex}</b>`,num:v,style:'frac',steps:st};
+};
+
+/* завдання у форматі НМТ і підручника */
+const TBK=[
+ ['Обчисліть: <b>2 sin 15° cos 15°</b>','{1|2}',['{√[3]|2}','{√[2]|2}','1','{√[3]|4}','{1|4}'],['2 sin α cos α = sin 2α.','2 sin 15° cos 15° = sin 30° = {1|2}.']],
+ ['Обчисліть: <b>cos<sup>2</sup> {π|8} − sin<sup>2</sup> {π|8}</b>','{√[2]|2}',['{1|2}','{√[3]|2}','1','0','{√[2]|4}'],['cos<sup>2</sup>α − sin<sup>2</sup>α = cos 2α.','cos {π|4} = {√[2]|2}.']],
+ ['Обчисліть: <b>sin 20° cos 25° + cos 20° sin 25°</b>','{√[2]|2}',['{1|2}','{√[3]|2}','1','0','{√[2]|4}'],['Вираз є правою частиною формули sin(α + β) = sin α cos β + cos α sin β.','sin(20° + 25°) = sin 45° = {√[2]|2}.']],
+ ['Обчисліть: <b>cos 75° cos 15° − sin 75° sin 15°</b>','0',['1','{1|2}','{√[3]|2}','−1'],['cos(α + β) = cos α cos β − sin α sin β.','cos(75° + 15°) = cos 90° = 0.']],
+ ['Спростіть вираз: <b>(sin α + cos α)<sup>2</sup> − sin 2α</b>','1',['0','2','2 sin 2α','cos 2α'],['(sin α + cos α)<sup>2</sup> = sin<sup>2</sup>α + 2 sin α cos α + cos<sup>2</sup>α = 1 + sin 2α.','1 + sin 2α − sin 2α = 1.']],
+ ['Спростіть вираз: <b>sin({π|2} + α) + cos(π − α)</b>','0',['2 cos α','−2 cos α','2 sin α','1'],['Кут {π|2} + α лежить у II чверті, де sin додатний; назва змінюється: sin({π|2} + α) = cos α.','Кут π − α лежить у II чверті, де cos від\'ємний; назва не змінюється: cos(π − α) = −cos α.','cos α − cos α = 0.']],
+ ['Спростіть вираз: <b>{tg(π + α) · cos({π|2} − α)|sin(π − α)}</b>','tg α',['ctg α','−tg α','1','cos α'],['tg(π + α) = tg α; cos({π|2} − α) = sin α; sin(π − α) = sin α.','{tg α · sin α|sin α} = tg α.']],
+ ['Обчисліть: <b>12 sin 15° cos 15°</b>','3',['6','{3|2}','12','3√[3]'],['12 sin 15° cos 15° = 6 · 2 sin 15° cos 15° = 6 sin 30°.','6 · {1|2} = 3.']],
+ ['Знайдіть <b>cos 2α</b>, якщо sin α = 0,6.','0,28',['−0,28','0,64','0,8','0,72'],['cos 2α = 1 − 2sin<sup>2</sup>α.','cos 2α = 1 − 2 · 0,36 = 1 − 0,72 = 0,28.']],
+ ['Знайдіть <b>{sin α + cos α|sin α − cos α}</b>, якщо tg α = 2.','3',['{1|3}','−3','{3|2}','1'],['Ділимо чисельник і знаменник на cos α (cos α ≠ 0).','{tg α + 1|tg α − 1} = {2 + 1|2 − 1} = 3.']],
+ ['Знайдіть <b>cos 2α</b>, якщо tg α = 3.','−0,8',['0,8','−0,6','0,6','−1,25'],['cos 2α = {1 − tg<sup>2</sup>α|1 + tg<sup>2</sup>α}.','cos 2α = {1 − 9|1 + 9} = {−8|10} = −0,8.']],
+ ['Обчисліть: <b>sin {7π|2} + cos 90° + tg 45°</b>','0',['−1','1','−2','2'],['sin {7π|2} = sin(4π − {π|2}) = −sin {π|2} = −1.','cos 90° = 0, tg 45° = 1.','−1 + 0 + 1 = 0.']],
+ ['Обчисліть: <b>4 sin 22,5° cos 22,5°</b>','√[2]',['2','1','{√[2]|2}','2√[2]'],['4 sin α cos α = 2 sin 2α.','2 sin 45° = 2 · {√[2]|2} = √[2].']],
+ ['Відомо, що sin α + cos α = {1|2}. Знайдіть <b>sin 2α</b>.','−{3|4}',['{3|4}','−{3|8}','{3|8}','−{1|4}'],['Піднесемо рівність до квадрата: sin<sup>2</sup>α + 2 sin α cos α + cos<sup>2</sup>α = {1|4}.','1 + sin 2α = {1|4}.','sin 2α = {1|4} − 1 = −{3|4}.']],
+ ['Обчисліть: <b>cos<sup>2</sup> 15° − sin<sup>2</sup> 15°</b>','{√[3]|2}',['{1|2}','{√[2]|2}','1','{√[3]|4}'],['cos<sup>2</sup>α − sin<sup>2</sup>α = cos 2α.','cos 30° = {√[3]|2}.']]];
+G.tbk=()=>{const [q,a,ds,st]=pick(TBK);return {topic:'Завдання у форматі НМТ',q,...mkMC(a,ds),num:null,steps:st}};
+
+/* ---------- запуск завдань (спільний) ---------- */
+function prep(t,pref){
+  const canNum=t.num!==null&&t.num!==undefined;
+  let mode=!canNum?'mc':pref==='open'?'open':pref==='mc'?'mc':(Math.random()<.5?'open':'mc');
+  if(mode==='mc'&&!t.opts){const u=t.unit||'';Object.assign(t,mkMC(numT(t.num,t.style)+u,numDistract(t.num,t.style).map(x=>x+u)))}
+  t.mode=mode;return t;
+}
+const corText=t=>t.mode==='mc'?`${LTR[t.ans]}) ${t.opts[t.ans]}`:numT(t.num,t.style)+(t.unit||'');
+const HINT={
+ circ:'Градуси → радіани: множимо на {π|180} (180° = π). Радіани → градуси: замінюємо π на 180°.',
+ d2r:'Щоб перевести градуси в радіани, множимо на {π|180}: 180° = π.',
+ r2d:'Щоб перевести радіани в градуси, замінюємо π на 180°.',
+ val:'Згадайте значення для кутів 0°, 30°, 45°, 60°, 90° і знаки функцій у чвертях.',
+ big:'Основні періоди: sin і cos — 2π (360°), tg і ctg — π (180°). Цілі періоди відкидаємо.',
+ parity:'Функція парна, якщо y(−x) = y(x), і непарна, якщо y(−x) = −y(x). Область визначення має бути симетричною відносно 0. cos x — парна; sin x, tg x, ctg x — непарні.',
+ period:'Основні періоди: sin x і cos x — 2π, tg x і ctg x — π. Для y = A·f(kx + b) + c період T = T<sub>0</sub> : |k|.',
+ red:'Знак беремо за чвертю, де лежить кут (α вважаємо гострим), для початкової функції. Назва змінюється для {π|2} і {3π|2} («так»), не змінюється для π і 2π («ні»).',
+ basic:'sin<sup>2</sup>α + cos<sup>2</sup>α = 1;  tg α = {sin α|cos α};  tg α · ctg α = 1;  1 + tg<sup>2</sup>α = {1|cos<sup>2</sup>α};  1 + ctg<sup>2</sup>α = {1|sin<sup>2</sup>α}.',
+ add:'sin(α ± β) = sin α cos β ± cos α sin β;  cos(α ± β) = cos α cos β ∓ sin α sin β;  tg(α ± β) = {tg α ± tg β|1 ∓ tg α tg β}.',
+ dbl:'sin 2α = 2 sin α cos α;  cos 2α = cos<sup>2</sup>α − sin<sup>2</sup>α = 2cos<sup>2</sup>α − 1 = 1 − 2sin<sup>2</sup>α;  tg 2α = {2 tg α|1 − tg<sup>2</sup>α}.',
+ low:'sin<sup>2</sup>α = {1 − cos 2α|2};  cos<sup>2</sup>α = {1 + cos 2α|2}.',
+ tb:'Завдання за зразком НМТ і вправ підручника з усіх тем розділу: підбирайте потрібну формулу за виглядом виразу.',
+ all:'Завдання з усіх груп формул упереміш.'};
+const ALLF=['tbk','basicFind','basicTg','basicSimp','addCollapse','addExact','addTriple','dblCollapse','dblGiven','dblSimp','lowGiven','lowExact','lowExpr','lowSimp'];
+const TP={
+ 7:[['d2r','Градуси → радіани',['d2r']],['r2d','Радіани → градуси',['r2d']],['val','Обчислення значень',['val']],['big','Великі кути',['big']]],
+ 8:[['parity','Парність',['parity']],['period','Період',['period']]],
+ 10:[['red','Формули зведення',['redSym','redNum','redExpr']],['basic','Основні тотожності',['basicFind','basicTg','basicSimp']],['add','Формули додавання',['addCollapse','addExact','addTriple']],['dbl','Подвійний аргумент',['dblCollapse','dblGiven','dblSimp']],['low','Пониження степеня',['lowGiven','lowExact','lowExpr','lowSimp']],['tb','Завдання у форматі НМТ',['tbk']],['all','Усі разом',ALLF]]};
+const R={};
+function rs(tab){if(!R[tab]){R[tab]={topic:TP[tab][0][0],pref:'mc',ok:0,tot:0,hint:true};newR(tab)}return R[tab]}
+function newR(tab){const st=R[tab],tp=TP[tab].find(x=>x[0]===st.topic);st.task=prep(G[pick(tp[2])](),st.pref);st.picked=null;st.done=false;st.shown=0;st.fb='';INP['r'+tab]='';boardClear(tab)}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function answerBody(t,key,picked,done,act){
+  if(t.mode==='mc')return `<div class="opts col">${t.opts.map((o,j)=>{let c='opt lt';if(done){if(j===t.ans)c+=' ok';else if(j===picked)c+=' bad'}else if(j===picked)c+=' on';return `<button class="${c}" data-act="${act}" data-j="${j}" ${done?'disabled':''}><span class="ltr">${LTR[j]}</span><span>${fmt(o)}</span></button>`}).join('')}</div>`;
+  return `<div class="row"><span class="lbl">Відповідь:</span><input class="inp" data-inp="${key}" value="${esc(INP[key]||'')}" ${done?'disabled':''} inputmode="decimal" autocomplete="off" aria-label="Відповідь">${t.unit?'<b>'+t.unit+'</b>':''}</div><p class="small">Запишіть число: ціле, десятковий дріб (через кому) або звичайний дріб через «/», наприклад 3/4 або −5/12.</p>`;
+}
+function stepsHTML(t,n){if(!n)return '';return `<div class="sol"><b class="t">Розв'язання</b><ol class="steps">${t.steps.slice(0,n).map(s=>`<li>${fmt(s)}</li>`).join('')}</ol></div>`}
+function viewR(tab,top=''){
+  const st=rs(tab),t=st.task,tps=TP[tab];
+  const topics=(tps.length>1&&tab!=='7'&&tab!=='10')?`<div class="subtabs">${tps.map(([k,n])=>`<button class="pill sm" data-act="rtopic" data-tab="${tab}" data-v="${k}" aria-pressed="${st.topic===k}">${n}</button>`).join('')}</div>`:'';
+  const prefs=[['mix','Змішано'],['mc','Тест А–Д'],['open','Відкрита відповідь']].map(([k,n])=>`<button class="tb${st.pref===k?' on':''}" data-act="rpref" data-tab="${tab}" data-v="${k}">${n}</button>`).join('');
+  const nSteps=st.done?t.steps.length:st.shown;
+  const btns=[];
+  if(!st.done){if(t.mode==='open')btns.push(`<button class="btn" data-act="rchk" data-tab="${tab}">Перевірити</button>`);
+    if(st.shown<t.steps.length)btns.push(`<button class="btn ghost" data-act="rstep" data-tab="${tab}">${st.shown?'Наступний крок':'Показати перший крок'}</button>`);
+    if(st.shown<t.steps.length)btns.push(`<button class="btn ghost" data-act="rall" data-tab="${tab}">Усе розв'язання</button>`)}
+  btns.push(`<button class="btn${st.done?'':' ghost'}" data-act="rnext" data-tab="${tab}">${st.done?'Наступне завдання':'Інше завдання'}</button>`);
+  const fb=st.fb?`<div class="fb ${st.fbOk?'ok':'bad'}">${fmt(st.fb)}</div>`:'';
+  return `<div class="grid2"><div class="card">${top}<div class="head">${topics||'<span></span>'}${stat(st.ok,st.tot)}</div>
+   <div class="hint"><b class="t">Підказка</b>${fmt(HINT[st.topic])}</div>
+   ${t.circ!==undefined?`<div style="max-width:340px;margin:6px auto">${circle({sel:t.circ,lab:t.clab,hit:false})}</div>`:''}<span class="tag">${t.topic}</span><p class="task">${fmt(t.q)}</p>${answerBody(t,'r'+tab,st.picked,st.done,'rmc')}${fb}${stepsHTML(t,nSteps)}<div class="row">${btns.join('')}</div></div>${boardHTML(tab)}</div>`;
+}
+function finishR(st,ok,fb){st.done=true;st.tot++;if(ok)st.ok++;st.fbOk=ok;st.fb=fb}
+
+/* ---------- дошка ---------- */
+const BD={st:{},col:'#1b2038',w:3,er:false};
+const BCOL=['#1b2038','#3d6ee0','#d64545','#1f9d73'];
+function boardClear(k){BD.st[k]=[]}
+function boardHTML(key){
+  return `<div class="card board"><div class="head"><h2>Дошка для розв'язання</h2><span class="small">мишею, стилусом або пальцем</span></div>
+  <div class="btool">${BCOL.map(c=>`<button class="sw${!BD.er&&BD.col===c?' on':''}" style="background:${c}" data-act="bcol" data-v="${c}" aria-label="Колір пера"></button>`).join('')}
+  <button class="tb${BD.w===2?' on':''}" data-act="bw" data-v="2">тонко</button><button class="tb${BD.w===3?' on':''}" data-act="bw" data-v="3">середньо</button><button class="tb${BD.w===5?' on':''}" data-act="bw" data-v="5">товсто</button>
+  <button class="tb${BD.er?' on':''}" data-act="ber">гумка</button><button class="tb" data-act="bundo">↶ скасувати</button><button class="tb" data-act="bclr">очистити</button></div>
+  <canvas id="bc" data-key="${key}"></canvas></div>`;
+}
+function mountBoard(){
+  const cv=$('#bc');if(!cv)return;
+  const key=cv.dataset.key,S=BD.st[key]||(BD.st[key]=[]),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,Hh=cv.clientHeight||480;
+  cv.width=W*dpr;cv.height=Hh*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';
+  const style=st=>{ctx.globalCompositeOperation=st.e?'destination-out':'source-over';ctx.strokeStyle=st.c;ctx.lineWidth=st.e?st.w*6:st.w};
+  const drawS=st=>{style(st);const p=st.p,n=p.length;ctx.beginPath();ctx.moveTo(p[0][0]*W,p[0][1]*W);if(n===1)ctx.lineTo(p[0][0]*W+.1,p[0][1]*W);else if(n===2)ctx.lineTo(p[1][0]*W,p[1][1]*W);else{for(let i=1;i<n-1;i++){const mx=(p[i][0]+p[i+1][0])/2*W,my=(p[i][1]+p[i+1][1])/2*W;ctx.quadraticCurveTo(p[i][0]*W,p[i][1]*W,mx,my)}ctx.lineTo(p[n-1][0]*W,p[n-1][1]*W)}ctx.stroke()};
+  S.forEach(drawS);
+  let cur=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/W,(e.clientY-r.top)/W]};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur={c:BD.col,w:BD.w,e:BD.er,p:[pos(e)]};S.push(cur);drawS(cur)};
+  cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(ev=>{const q=pos(ev),l=cur.p[cur.p.length-1];if(Math.hypot((q[0]-l[0])*W,(q[1]-l[1])*W)<1.2)return;const k=cur.p.length>1?.55:1;cur.p.push([l[0]+(q[0]-l[0])*k,l[1]+(q[1]-l[1])*k])});ctx.clearRect(0,0,W,Hh);S.forEach(drawS)};
+  cv.onpointerup=cv.onpointercancel=e=>{if(cur&&e&&e.type==='pointerup'){const q=pos(e),l=cur.p[cur.p.length-1];if(cur.p.length>1&&(q[0]!==l[0]||q[1]!==l[1]))cur.p.push(q);ctx.clearRect(0,0,W,Hh);S.forEach(drawS)}cur=null};
+}
+
+/* ---------- дошка з клітинками (для графіків) ---------- */
+const GB={open:false,tool:'pen',col:'#1b2038',w:3,grid:true,bg:'none',st:[],redo:[]};
+const GBCOL=['#1b2038','#3d6ee0','#d64545','#1f9d73','#e08a2c','#8a3fd0','#e8b800'];
+const GBC=32;
+function gbHTML(){
+  if(!GB.open)return `<div class="row gbopen"><button class="btn" data-act="gbopen">✎ Відкрити дошку з клітинками</button><span class="small">малювати пером, вставити графік sin, cos, tg, ctg або свою функцію</span></div>`;
+  const bgs=[['none','без графіка'],['sin','sin x'],['cos','cos x'],['tg','tg x'],['ctg','ctg x'],['cur','функція з режиму «Графіки функцій»']];
+  return `<div class="card gb"><div class="head"><h2>Дошка з клітинками</h2><button class="btn ghost" data-act="gbopen">✕ Закрити</button></div>
+  <div class="btool"><button class="tb${GB.tool==='pen'?' on':''}" data-act="gbtool" data-v="pen">✎ перо</button><button class="tb${GB.tool==='hl'?' on':''}" data-act="gbtool" data-v="hl">маркер</button><button class="tb${GB.tool==='er'?' on':''}" data-act="gbtool" data-v="er">гумка</button>
+  ${GBCOL.map(c=>`<button class="sw${GB.tool!=='er'&&GB.col===c?' on':''}" style="background:${c}" data-act="gbcol" data-v="${c}" aria-label="Колір"></button>`).join('')}
+  ${[[2,'тонко'],[3,'середньо'],[6,'товсто']].map(([w,n])=>`<button class="tb${GB.w===w?' on':''}" data-act="gbw" data-v="${w}">${n}</button>`).join('')}</div>
+  <div class="btool"><span class="small">Вставити графік:</span>${bgs.map(([k,n])=>`<button class="tb${GB.bg===k?' on':''}" data-act="gbbg" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="btool"><button class="tb" data-act="gbundo">↶ скасувати</button><button class="tb" data-act="gbredo">↷ повернути</button><button class="tb" data-act="gbclr">очистити малюнок</button><button class="tb${GB.grid?' on':''}" data-act="gbgrid">клітинки</button></div>
+  <canvas id="gbc"></canvas></div>`;
+}
+function mountGB(){
+  const cv=$('#gbc');if(!cv)return;
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth||700,H=cv.clientHeight||560,C=GBC;
+  const mk=()=>{const c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';return [c,x]};
+  cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const ox=Math.round(W/2/C)*C,oy=Math.round(H/2/C)*C,ux=6*C/PI,uy=3*C;
+  const [B,bx]=mk(),[Lc,lx]=mk(),[T,tx]=mk();
+  bx.fillStyle='#fff';bx.fillRect(0,0,W,H);
+  if(GB.grid){bx.lineWidth=1;bx.strokeStyle='#e1e5f0';bx.beginPath();for(let x=ox%C;x<=W;x+=C){bx.moveTo(x+.5,0);bx.lineTo(x+.5,H)}for(let y=oy%C;y<=H;y+=C){bx.moveTo(0,y+.5);bx.lineTo(W,y+.5)}bx.stroke()}
+  if(GB.bg!=='none'){
+    bx.strokeStyle='#2a2d44';bx.fillStyle='#2a2d44';bx.lineWidth=1.6;bx.beginPath();bx.moveTo(8,oy);bx.lineTo(W-8,oy);bx.moveTo(ox,H-8);bx.lineTo(ox,8);bx.stroke();
+    bx.beginPath();bx.moveTo(W-8,oy);bx.lineTo(W-17,oy-4);bx.lineTo(W-17,oy+4);bx.fill();bx.beginPath();bx.moveTo(ox,8);bx.lineTo(ox-4,17);bx.lineTo(ox+4,17);bx.fill();
+    bx.font='700 12px system-ui,sans-serif';bx.textAlign='center';bx.textBaseline='top';
+    const L=['','π/2','π','3π/2','2π','5π/2'];
+    for(let k=-5;k<=5;k++){if(!k)continue;const px=ox+k*PI/2*ux;if(px<14||px>W-22)continue;bx.beginPath();bx.moveTo(px,oy-4);bx.lineTo(px,oy+4);bx.stroke();const a=Math.abs(k);bx.fillText((k<0?'−':'')+L[a],px,oy+7)}
+    bx.textAlign='right';bx.textBaseline='middle';
+    for(let v=-3;v<=3;v++){if(!v)continue;const py=oy-v*uy;if(py<14||py>H-8)continue;bx.beginPath();bx.moveTo(ox-4,py);bx.lineTo(ox+4,py);bx.stroke();bx.fillText((v<0?'−':'')+Math.abs(v),ox-8,py)}
+    bx.fillText('0',ox-6,oy+10);bx.textAlign='left';bx.fillText('x',W-14,oy+8);bx.fillText('y',ox+8,12);
+    const p=GB.bg==='cur'?exP():{fn:GB.bg,abs:false,A:1,k:1,bn:0,c:0};
+    bx.save();bx.beginPath();bx.rect(0,0,W,H);bx.clip();bx.strokeStyle='#3d6ee0';bx.lineWidth=2.8;
+    let pv=null;bx.beginPath();
+    for(let px=0;px<=W;px+=1){const v=exF((px-ox)/ux,p),ok=isFinite(v)&&Math.abs(v)<8&&!(pv!==null&&Math.abs(v-pv)>3);const py=oy-v*uy;if(ok){if(pv===null||!isFinite(pv))bx.moveTo(px,py);else bx.lineTo(px,py)}pv=isFinite(v)?v:null;if(!ok&&isFinite(v)){bx.moveTo(px,py)}}
+    bx.stroke();bx.restore();
+  }
+  const draw=(x,st)=>{x.globalCompositeOperation=st.t==='er'?'destination-out':'source-over';x.globalAlpha=st.t==='hl'?.35:1;x.strokeStyle=st.c;x.lineWidth=st.t==='er'?st.w*5:st.t==='hl'?st.w*4:st.w;
+    const p=st.p,n=p.length,X=i=>ox+p[i][0]*C,Y=i=>oy+p[i][1]*C;x.beginPath();x.moveTo(X(0),Y(0));
+    if(n===1)x.lineTo(X(0)+.1,Y(0));else if(n===2)x.lineTo(X(1),Y(1));else{for(let i=1;i<n-1;i++)x.quadraticCurveTo(X(i),Y(i),(X(i)+X(i+1))/2,(Y(i)+Y(i+1))/2);x.lineTo(X(n-1),Y(n-1))}
+    x.stroke();x.globalAlpha=1;x.globalCompositeOperation='source-over'};
+  GB.st.forEach(st=>draw(lx,st));
+  const show=cur=>{ctx.clearRect(0,0,W,H);ctx.drawImage(B,0,0,W,H);if(cur){tx.clearRect(0,0,W,H);tx.drawImage(Lc,0,0,W,H);draw(tx,cur);ctx.drawImage(T,0,0,W,H)}else ctx.drawImage(Lc,0,0,W,H)};
+  show(null);
+  cv.gbOut=()=>{show(null);return cv.toDataURL('image/png')};
+  let cur=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left-ox)/C,(e.clientY-r.top-oy)/C]};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur={t:GB.tool,c:GB.col,w:GB.w,p:[pos(e)]};show(cur)};
+  cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(ev=>{const q=pos(ev),l=cur.p[cur.p.length-1];if(Math.hypot((q[0]-l[0])*C,(q[1]-l[1])*C)<1.2)return;const k=cur.p.length>1?.55:1;cur.p.push([l[0]+(q[0]-l[0])*k,l[1]+(q[1]-l[1])*k])});show(cur)};
+  cv.onpointerup=cv.onpointercancel=e=>{if(!cur)return;if(e.type==='pointerup'){const q=pos(e),l=cur.p[cur.p.length-1];if(cur.p.length>1&&(q[0]!==l[0]||q[1]!==l[1]))cur.p.push(q)}GB.st.push(cur);GB.redo=[];draw(lx,cur);cur=null;show(null)};
+}
+
+/* ---------- 6. Оберти і періодичність ---------- */
+const LAPC=['#5b3fd0','#1f9d73','#e08a2c','#d64545','#3d6ee0','#a23fb0','#2a9bb0','#8a6d1f'];
+const S6={deg:750,prog:750,fn:'sin',wide:1,anim:null,qz:null,ok:0,tot:0,err:''};
+INP.ang6='750°';
+function parseAngle(s){
+  s=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/pi|пі/gi,'π').replace(/°/g,'').replace(/,/g,'.');
+  if(s.includes('π')){
+    let m=s.match(/^(-?)(\d*(?:\.\d+)?)π(?:\/(\d+(?:\.\d+)?))?$/)||s.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)π$/);
+    if(!m)return null;const a=m[2]===''?1:Number(m[2]),b=m[3]?Number(m[3]):1;if(!b)return null;return (m[1]?-1:1)*a/b*180;
+  }
+  if(s===''||!/^-?\d+(?:\.\d+)?$/.test(s))return null;return Number(s);
+}
+function spiralSVG(deg,prog){
+  const tot=Math.abs(deg),dir=deg<0?-1:1,laps=Math.max(1,Math.ceil(tot/360-1e-9)),st=Math.min(17,64/laps),r0=38;
+  const P=(t,r)=>{const a=dir*t*PI/180;return [180+r*Math.cos(a),180-r*Math.sin(a)]};
+  const rr=t=>r0+st*t/360;
+  let s='<svg class="circ" viewBox="0 0 360 360" role="img" aria-label="Обертання по колу">';
+  s+='<circle cx="180" cy="180" r="140" fill="#f3f5ef" stroke="#4a4a55" stroke-width="1.6"/>';
+  s+='<g stroke="#9a9588" stroke-width="1.1"><line x1="20" y1="180" x2="340" y2="180"/><line x1="180" y1="20" x2="180" y2="340"/></g>';
+  [[0,'0°'],[90,'90°'],[180,'180°'],[270,'270°']].forEach(([d,l])=>{const x=180+156*Math.cos(d*PI/180),y=180-156*Math.sin(d*PI/180);s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#4b4f75">${l}</text>`});
+  for(let k=0;k<laps;k++){
+    const a=k*360,b=Math.min(prog,(k+1)*360);if(b<=a)break;
+    const pts=[];for(let t=a;t<b;t+=2){const [x,y]=P(t,rr(t));pts.push(x.toFixed(1)+','+y.toFixed(1))}
+    const [ex,ey]=P(b,rr(b));pts.push(ex.toFixed(1)+','+ey.toFixed(1));
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${LAPC[k%8]}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(b>=(k+1)*360-1e-9){const [lx,ly]=P((k+1)*360,rr((k+1)*360));s+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="${LAPC[k%8]}" stroke="#fff" stroke-width="1.5"/>`}
+  }
+  const [ux,uy]=P(prog,140),[ex,ey]=P(prog,rr(prog));
+  s+=`<line x1="180" y1="180" x2="${ux.toFixed(1)}" y2="${uy.toFixed(1)}" stroke="#2a2d44" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  s+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#fff" stroke="#2a2d44" stroke-width="2"/>`;
+  s+=`<circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="8" fill="#5b3fd0" stroke="#fff" stroke-width="2"/>`;
+  const cur=Math.min(laps,Math.floor(prog/360+1e-9)+(prog%360<1e-6&&prog>0?0:1));
+  s+=`<text x="180" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="#2a2d44" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${prog<1e-6?'старт':'коло '+cur}</text>`;
+  s+=`<text x="180" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#5d6480" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${degT(dir*Math.round(prog))}</text>`;
+  return s+'</svg>';
+}
+function lapsList(){
+  const d=S6.deg,tot=Math.abs(d),dir=d<0?-1:1,n=Math.floor(tot/360+1e-9),r=+(tot-360*n).toFixed(6),half=Number.isInteger(d*2);
+  const A=x=>degT(x)+(half?` (${radG(x)})`:'');
+  let h='';
+  for(let k=1;k<=n;k++)h+=`<li class="${S6.prog>=360*k-1e-6?'on':''}"><span class="lap" style="background:${LAPC[(k-1)%8]}"></span><span><b>Коло ${k}:</b> від ${fmt(A(dir*360*(k-1)))} до ${fmt(A(dir*360*k))}${dir<0?' (за годинниковою стрілкою)':''}</span></li>`;
+  if(r>1e-9)h+=`<li class="${S6.prog>=tot-1e-6?'on':''}"><span class="lap" style="background:${LAPC[n%8]}"></span><span><b>Ще ${fmt(A(dir*r))}:</b> від ${fmt(A(dir*360*n))} до ${fmt(A(d))}</span></li>`;
+  return h;
+}
+function stop6(){if(S6.anim){cancelAnimationFrame(S6.anim);S6.anim=null}}
+function upd6(){const el=$('#spiral');if(el)el.innerHTML=spiralSVG(S6.deg,S6.prog);const l=$('#laps6');if(l)l.innerHTML=lapsList()}
+function anim6(){
+  stop6();const tot=Math.abs(S6.deg),dur=Math.min(12000,Math.max(1500,tot/360*1700)),t0=performance.now();S6.prog=0;
+  const fr=now=>{const p=Math.min(1,(now-t0)/dur);S6.prog=p*tot;upd6();if(p<1&&TAB==='6')S6.anim=requestAnimationFrame(fr);else S6.anim=null};
+  S6.anim=requestAnimationFrame(fr);
+}
+function wideSVG(fn,deg){
+  const th=deg*PI/180,R0=Math.max(4*PI,Math.ceil((Math.abs(th)+PI/2)/(PI/2))*PI/2)*S6.wide;
+  const XA=-R0,XB=R0,W=1000,H=330,L=36,Rt=972,Y0=175,ys=(fn==='sin'||fn==='cos')?92:40;
+  const X=x=>L+(x-XA)/(XB-XA)*(Rt-L),Y=y=>Y0-y*ys,per=(fn==='sin'||fn==='cos')?2*PI:PI;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Графік функції y = ${fn} x"><defs><marker id="wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a2d44"/></marker><clipPath id="wclip"><rect x="${L}" y="44" width="${Rt-L}" height="${H-58}"/></clipPath></defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+  for(let k=Math.floor(XA/per);k<Math.ceil(XB/per);k++){const a=Math.max(XA,k*per),b=Math.min(XB,(k+1)*per);if(b>a)s+=`<rect x="${X(a).toFixed(1)}" y="44" width="${(X(b)-X(a)).toFixed(1)}" height="${H-58}" fill="${mod(k,2)?'#f1edfc':'#fbfaf6'}"/>`}
+  const tick=R0<=4.01*PI?PI/2:R0<=10.01*PI?PI:R0<=20.01*PI?2*PI:4*PI;
+  for(let x=Math.ceil(XA/tick-1e-9)*tick;x<=XB+1e-9;x+=tick){
+    s+=`<line x1="${X(x).toFixed(1)}" y1="44" x2="${X(x).toFixed(1)}" y2="${H-14}" stroke="#ece8df"/>`;
+    const dg=Math.round(x/PI*180);s+=svgLabel(X(x),Y0+(Math.abs(dg)<1?14:22),Math.abs(dg)<1?'0':rad(dg),11,'#4b4f75');
+  }
+  s+=`<g stroke="#2a2d44" stroke-width="1.5"><line x1="${L-6}" y1="${Y0}" x2="${Rt+12}" y2="${Y0}"/><line x1="${X(0).toFixed(1)}" y1="${H-12}" x2="${X(0).toFixed(1)}" y2="40"/></g>`;
+  (fn==='sin'||fn==='cos'?[-1,1]:[-2,-1,1,2]).forEach(y=>{s+=`<line x1="${L}" y1="${Y(y)}" x2="${Rt}" y2="${Y(y)}" stroke="#ece8df"/><text x="${(X(0)-6).toFixed(1)}" y="${Y(y)}" text-anchor="end" dominant-baseline="central" font-size="11" font-weight="700" fill="#4b4f75">${y<0?MN:''}${Math.abs(y)}</text>`});
+  const F=x=>{const v=tval(fn,x*180/PI);return v};
+  const segs=[];
+  if(fn==='sin'||fn==='cos')segs.push([XA,XB]);
+  else{const off=fn==='tg'?PI/2:0;for(let k=Math.floor((XA-off)/PI)-1;k<=Math.ceil((XB-off)/PI);k++){const a=Math.max(XA,off+k*PI+.02),b=Math.min(XB,off+(k+1)*PI-.02);if(b>a)segs.push([a,b]);const as=off+k*PI;if(as>XA&&as<XB)s+=`<line x1="${X(as).toFixed(1)}" y1="44" x2="${X(as).toFixed(1)}" y2="${H-14}" stroke="#d64545" stroke-width="1.2" stroke-dasharray="5 4" opacity=".5"/>`}}
+  const stepX=(XB-XA)/1600;
+  segs.forEach(([a,b])=>{const p=[];for(let x=a;x<=b+1e-9;x+=stepX){const v=F(x);if(v===null)continue;p.push(X(x).toFixed(1)+','+Y(Math.max(-5,Math.min(5,v))).toFixed(1))}s+=`<polyline points="${p.join(' ')}" fill="none" stroke="#3d6ee0" stroke-width="2.4" clip-path="url(#wclip)"/>`});
+  s+=`<text x="${Rt}" y="30" text-anchor="end" font-size="13" font-weight="800" fill="#5b3fd0">… і далі до +∞ →</text><text x="${L}" y="30" font-size="13" font-weight="800" fill="#5b3fd0">← до −∞ і далі …</text>`;
+  const d0=mod(deg,360),th0=d0*PI/180,v=tval(fn,deg);
+  const hops=Math.round((deg-d0)/360);
+  if(hops&&Math.abs(hops)<=16){const sg=Math.sign(hops);for(let j=0;j<Math.abs(hops);j++){const a=th0+sg*j*2*PI,b=a+sg*2*PI,xa=X(a),xb=X(b),yb=70,ym=34;s+=`<line x1="${xa.toFixed(1)}" y1="${yb}" x2="${xa.toFixed(1)}" y2="${Y0}" stroke="${LAPC[j%8]}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/><path d="M${xa.toFixed(1)} ${yb} Q${((xa+xb)/2).toFixed(1)} ${ym} ${xb.toFixed(1)} ${yb}" fill="none" stroke="${LAPC[j%8]}" stroke-width="2.4" marker-end="url(#wh)"/>`;if(Math.abs(xb-xa)>34)s+=`<text x="${((xa+xb)/2).toFixed(1)}" y="${ym+18}" text-anchor="middle" font-size="12" font-weight="800" fill="${LAPC[j%8]}" style="paint-order:stroke;stroke:#fff;stroke-width:3px">${sg>0?'+':MN}2π</text>`}}
+  if(v!==null&&Math.abs(v)<4.5){
+    s+=`<line x1="${X(th0).toFixed(1)}" y1="${Y(v).toFixed(1)}" x2="${X(th).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1f9d73" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    s+=`<circle cx="${X(th0).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="6.5" fill="#1f9d73" stroke="#fff" stroke-width="2"/>`;
+    s+=`<circle cx="${X(th).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="7.5" fill="#5b3fd0" stroke="#fff" stroke-width="2"/>`;
+  }
+  return s+'</svg>';
+}
+function newQ6(){const b=pick([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]),k=rnd(1,4);S6.qz={d:b+360*k,u:U(),done:false,ok:null,fb:''};INP.q6l='';INP.q6r=''}
+function view6(){
+  if(!S6.qz)newQ6();
+  const d=S6.deg,tot=Math.abs(d),dir=d<0?-1:1,n=Math.floor(tot/360+1e-9),r=+(tot-360*n).toFixed(6),d0=+mod(d,360).toFixed(6),half=Number.isInteger(d*2);
+  const pres=[['750°','750°'],['17π/2','17π/2'],['−390°','−390°'],['1080°','1080°'],['25π/6','25π/6'],['−11π/4','−11π/4'],['1500°','1500°'],['−17π/3','−17π/3']];
+  let sum=`<p><b>${degT(d)}</b> = ${dir<0?MN+'(':''}${n?n+'·360°':''}${n&&r?' + ':''}${r||!n?degT(r):''}${dir<0?')':''}</p>`;
+  if(half)sum+=`<p><b>${fmt(radG(d))}</b> = ${dir<0?MN+'(':''}${n?fmt(n+'·2π'):''}${n&&r?' + ':''}${r||!n?fmt(radG(r)):''}${dir<0?')':''}${n>1?' = '+(dir<0?MN:'')+fmt((2*n)+'π')+(r?' '+(dir<0?MN:'+')+' '+fmt(radG(r)):''):''}</p>`;
+  const story=n===0?'Повного кола немає: просто повертаємо на цей кут.':`Проходимо ${n} ${kil(n)}${r?`, а потім ще ${degT(r)}`:''}. ${dir<0?'Кут від\'ємний, тому рухаємося <b>за годинниковою стрілкою</b>.':'Кут додатний, тому рухаємося <b>проти годинникової стрілки</b>.'}`;
+  const same=`Точка на колі така сама, як для кута <b>${degT(d0)}</b>${half?` (${fmt(radG(d0))})`:''}${dir<0&&Math.abs(d0-d)>1e-9?`, бо ${degT(d)} + ${Math.round((d0-d)/360)}·360° = ${degT(d0)}`:''}.`;
+  const vals=FN2.map(fn=>{const v=tval(fn,d),e=trigX(fn,d0);const val=v===null?'не існує':e?e.t:'≈ '+v.toFixed(3).replace('.',',');return `<b>${fn}</b><span>${fmt(fa(fn,degT(d)))} = ${fmt(fa(fn,degT(d0)))} = ${fmt(val)}</span>`}).join('');
+  const qz=S6.qz,qd=qz.d,qn=Math.floor(qd/360),qr=qd-360*qn;
+  const qfb=qz.done?`<div class="fb ${qz.ok?'ok':'bad'}"><p><b>${qz.ok?'Правильно!':'Не зовсім.'}</b></p><p>${qz.u==='rad'?fmt(radG(qd))+' = '+degT(qd)+'. ':''}${degT(qd)} = ${qn}·360° + ${degT(qr)}: це ${qn} ${kil(qn)} і ще ${degT(qr)}.</p></div>`:'';
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Скільки кіл ми проходимо?</h2><span class="tag">обертання</span></div><div id="spiral">${spiralSVG(d,S6.prog)}</div>
+   <div class="row" style="justify-content:center"><button class="btn" data-act="a6play">▶ Анімація</button><button class="btn ghost" data-act="a6step">Крок: наступне коло</button><button class="btn ghost" data-act="a6full">Показати одразу</button></div>
+   <p class="small" style="text-align:center">Кожне коло має свій колір. Фіолетова точка — де закінчується кут на тригонометричному колі.</p></div>
+   <div class="card"><div class="hint"><b class="t">Головна ідея</b>Повний оберт — це 360° (2π). Після цілого кола точка повертається на те саме місце, тому значення sin, cos, tg і ctg повторюються. Це і є <b>періодичність</b>.</div>
+   <div class="row"><span class="lbl">Кут:</span><input class="inp" data-inp="ang6" data-enter="a6go" value="${esc(INP.ang6||'')}" placeholder="750° або 17π/2" aria-label="Кут"><button class="btn" data-act="a6go">Показати</button></div>
+   ${S6.err?`<p class="small" style="color:var(--bad)">${S6.err}</p>`:''}
+   <div class="row">${pres.map(([l,v])=>`<button class="tb" data-act="a6pre" data-v="${v}">${fmt(l.replace(/(\d*π)\/(\d+)/,'{$1|$2}'))}</button>`).join('')}</div>
+   <div class="fb ok" style="background:#f4f1fd;color:var(--ink)">${sum}<p>${story}</p></div>
+   <ul class="lapl" id="laps6">${lapsList()}</ul>
+   <p>${same}</p><div class="info">${vals}</div></div></div>
+   <div class="card" style="margin-top:16px"><div class="head"><h2>Періодичність на графіку</h2><div class="subtabs">${FN2.map(f=>`<button class="pill sm" data-act="a6fn" data-v="${f}" aria-pressed="${S6.fn===f}">y = ${f} x</button>`).join('')}</div></div>
+   <div class="gwrap gw">${wideSVG(S6.fn,d)}</div>
+   <div class="row"><button class="tb" data-act="a6wide" data-v="2">Показати ширше</button><button class="tb" data-act="a6wide" data-v=".5">Показати вужче</button></div>
+   <p class="small">Смуги — це періоди: у sin і cos період 2π, у tg і ctg — π. Графік складається з однакових «шматків», які повторюються без кінця і вправо (до +∞), і вліво (до −∞). Фіолетова точка — значення функції при x = ${fmt(half?radG(d):degT(d))}; зелена — те саме значення в межах першого кола. Дуги «+2π» показують, скільки кіл між ними.</p></div>
+   <div class="card" style="margin-top:16px"><div class="head"><h2>Перевір себе</h2>${stat(S6.ok,S6.tot)}</div>
+   <p class="task">Кут <b>${fmt(angU(qd,qz.u))}</b>. Скільки повних кіл він містить і скільки градусів залишається?</p>
+   <div class="row"><span class="lbl">Повних кіл:</span><input class="inp" style="width:110px" data-inp="q6l" value="${esc(INP.q6l||'')}" ${qz.done?'disabled':''} inputmode="numeric"><span class="lbl" style="min-width:auto">Залишок:</span><input class="inp" style="width:110px" data-inp="q6r" data-enter="q6chk" value="${esc(INP.q6r||'')}" ${qz.done?'disabled':''} inputmode="numeric"><b>°</b></div>
+   ${qfb}<div class="row">${qz.done?`<button class="btn" data-act="q6next">Новий кут</button><button class="btn ghost" data-act="q6show">Показати на колі</button>`:`<button class="btn" data-act="q6chk">Перевірити</button>`}</div></div>`;
+}
+
+/* ---------- 9. Формули зведення ---------- */
+const S9={sub:'expl',fn:'sin',B:90,s:1,u:'rad',a:28};
+function redSVG(fn,B,s,lab=''){
+  const a=S9.a,th=B+s*a,P=(d,r)=>[180+r*Math.cos(d*PI/180),180-r*Math.sin(d*PI/180)];
+  let h='<svg class="circ" viewBox="0 0 360 360" role="img" aria-label="Формули зведення на колі">';
+  for(let q=0;q<4;q++){const pos=tval(fn,45+90*q)>0,[x1,y1]=P(90*q,118),[x2,y2]=P(90*q+90,118);h+=`<path d="M180 180 L${x1.toFixed(1)} ${y1.toFixed(1)} A118 118 0 0 0 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${pos?'#1f9d73':'#d64545'}" opacity=".13"/>`;const [tx,ty]=P(45+90*q,84);h+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="${pos?'#1f9d73':'#d64545'}">${pos?'+':MN}</text>`}
+  h+='<circle cx="180" cy="180" r="118" fill="none" stroke="#4a4a55" stroke-width="1.6"/>';
+  h+='<g stroke="#9a9588" stroke-width="1.2"><line x1="14" y1="180" x2="346" y2="180"/><line x1="180" y1="14" x2="180" y2="346"/></g>';
+  if(B%180===90)h+='<line x1="180" y1="22" x2="180" y2="338" stroke="#3d6ee0" stroke-width="6" opacity=".55" stroke-linecap="round"/>';
+  else h+='<line x1="22" y1="180" x2="338" y2="180" stroke="#e08a2c" stroke-width="6" opacity=".55" stroke-linecap="round"/>';
+  const arc=(a1,a2,r,col,w,dash)=>{const p=[],n=Math.max(8,Math.ceil(Math.abs(a2-a1)/3));for(let i=0;i<=n;i++){const [x,y]=P(a1+(a2-a1)*i/n,r);p.push(x.toFixed(1)+','+y.toFixed(1))}return `<polyline points="${p.join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`};
+  h+=arc(0,B,46,'#6b6f88',2,true)+arc(B,th,62,'#5b3fd0',4,false);
+  const [ax,ay]=P(a,118);h+=`<line x1="180" y1="180" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#9a9588" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const [lx,ly]=P(a/2,100);h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="14" font-style="italic" font-weight="800" fill="#6b6f88" text-anchor="middle" dominant-baseline="central">α</text>`;
+  const [px,py]=P(th,118);h+=`<line x1="180" y1="180" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#5b3fd0" stroke-width="2.6"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" fill="#5b3fd0" stroke="#fff" stroke-width="3"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="18" fill="none" stroke="#5b3fd0" stroke-width="1.5" opacity=".35"/>`;
+  const [bx,by]=P(B,118);h+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#fff" stroke="#2a2d44" stroke-width="2"/>`;
+  const [qx,qy]=P(th,148);h+=`<text x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#5b3fd0" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${lab}</text>`;
+  h+=`<text x="12" y="24" font-size="14" font-weight="800" fill="#5b3fd0">α ≈ ${Math.round(a)}°</text>`;
+  return h+'</svg>';
+}
+function bind9(){
+  const box=$('#red9');if(!box)return;
+  box.onpointerdown=e=>{
+    e.preventDefault();
+    const upd=ev=>{
+      const svg=box.querySelector('svg'),r=svg.getBoundingClientRect();
+      const x=(ev.clientX-r.left)/r.width*360-180,y=180-(ev.clientY-r.top)/r.height*360;
+      const phi=(Math.atan2(y,x)*180/PI+360)%360,diff=((phi-S9.B+540)%360)-180;
+      S9.a=Math.max(3,Math.min(87,S9.s*diff));
+      box.innerHTML=redSVG(S9.fn,S9.B,S9.s,(S9.u==='rad'?{90:'π/2',180:'π',270:'3π/2',360:'2π'}[S9.B]:S9.B+'°')+(S9.s>0?' + α':' − α'));
+    };
+    const mv=ev=>upd(ev),up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    upd(e);
+  };
+}
+function topics10(){return `<div class="subtabs">${TP[10].map(([k,n])=>`<button class="pill sm" data-act="rtopic" data-tab="10" data-v="${k}" aria-pressed="${rs('10').topic===k}">${n}</button>`).join('')}</div>`}
+function view10i(){
+  const st=rs('10');
+  const sub=[['expl','Пояснення на колі'],['task','Завдання'],['big','Кути з обертами']].map(([k,n])=>`<button class="seg${S9.sub===k?' on':''}" data-act="r9sub" data-v="${k}" aria-pressed="${S9.sub===k}">${n}</button>`).join('');
+  if(st.topic!=='red')return viewR('10');
+  if(S9.sub==='task')return viewR('10',`<div class="segs"><span class="small">Режим:</span>${sub}</div>`);
+  if(S9.sub==='big')return `<div class="segs"><span class="small">Режим:</span>${sub}</div>`+view2();
+  const subs=`<div class="segs"><span class="small">Режим:</span>${sub}</div>`;
+  const R9=redSteps(S9.fn,S9.B,S9.s,S9.u);
+  const pills=(act,arr,cur)=>arr.map(([v,l])=>`<button class="pill sm" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${fmt(l)}</button>`).join('');
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Тригонометричне коло</h2><span class="tag">формули зведення</span></div><div id="red9" style="touch-action:none;cursor:grab">${redSVG(S9.fn,S9.B,S9.s,(S9.u==='rad'?{90:'π/2',180:'π',270:'3π/2',360:'2π'}[S9.B]:S9.B+'°')+(S9.s>0?' + α':' − α'))}
+   </div><p class="small"><b>Потягніть фіолетову точку</b> по колу, щоб змінити кут α. Зеленим позначено чверті, де <b>${S9.fn}</b> додатний, червоним — де від'ємний. ${S9.B%180===90?'Синя лінія — вертикальна вісь':'Оранжева лінія — горизонтальна вісь'}, на якій лежить ${fmt(Bs(S9.B,S9.u))}.</p></div>
+   <div class="card">${subs}
+   <div class="hint"><b class="t">Правило (мнемонічне)</b>${fmt(`1) Вважаємо α гострим і визначаємо чверть кута. Знак результату — це знак <b>початкової</b> функції в цій чверті.<br>2) Якщо відкладаємо від {π|2} або {3π|2} (вертикальна вісь), «киваємо головою» — «так»: sin ↔ cos, tg ↔ ctg. Якщо від π або 2π (горизонтальна вісь), «хитаємо головою» — «ні»: назва не змінюється.`)}</div>
+   <div class="row"><span class="lbl">Функція:</span>${pills('r9fn',FN2.map(f=>[f,f]),S9.fn)}</div>
+   <div class="row"><span class="lbl">Кут:</span>${pills('r9B',[90,180,270,360].map(B=>[B,Bs(B,S9.u)]),S9.B)}</div>
+   <div class="row"><span class="lbl">Знак:</span>${pills('r9s',[[1,'+ α'],[-1,'− α']],S9.s)}<span style="flex:1"></span>${pills('r9u',[['rad','радіани'],['deg','градуси']],S9.u)}</div>
+   <p class="task">${fmt(fa(S9.fn,R9.arg))} = <span style="color:var(--accent)">${fmt((R9.I.pos?'':MN)+R9.I.g+' α')}</span></p>
+   <ol class="steps">${R9.steps.map(s=>`<li>${fmt(s)}</li>`).join('')}</ol></div></div>`;
+}
+
+/* ---------- 11. Довідник ---------- */
+function view11(){
+  const angs=[0,30,45,60,90,180,270,360];
+  const tv=(fn,d)=>{const e=trigX(fn,d);return e?fmt(e.t):'—'};
+  const tbl=`<table class="tbl"><tr><th>α</th>${angs.map(d=>`<th>${d}°</th>`).join('')}</tr><tr><th>рад</th>${angs.map(d=>`<td>${fmt(rad(d))}</td>`).join('')}</tr>${FN2.map(f=>`<tr><th>${f} α</th>${angs.map(d=>`<td>${tv(f,d)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const cols=[[90,-1],[90,1],[180,-1],[180,1],[270,-1],[270,1],[360,-1]];
+  const rt=`<table class="tbl"><tr><th></th>${cols.map(([B,s])=>`<th>${fmt(BR[B]+(s>0?' + α':' − α'))}</th>`).join('')}</tr>${FN2.map(f=>`<tr><th>${f}</th>${cols.map(([B,s])=>{const I=redInfo(f,B,s);return `<td>${I.pos?'':MN}${I.g} α</td>`}).join('')}</tr>`).join('')}</table>`;
+  const card=(t,body)=>`<div class="card"><h2>${t}</h2>${body}</div>`;
+  const P=a=>a.map(x=>`<p>${fmt(x)}</p>`).join('');
+  return `<div class="card" style="margin-bottom:14px"><h2>Значення тригонометричних функцій</h2><div style="overflow-x:auto">${tbl}</div></div>
+  <div class="refgrid">
+  ${card('Основні тотожності',P(['sin<sup>2</sup>α + cos<sup>2</sup>α = 1','tg α = {sin α|cos α},  ctg α = {cos α|sin α}','tg α · ctg α = 1','1 + tg<sup>2</sup>α = {1|cos<sup>2</sup>α}','1 + ctg<sup>2</sup>α = {1|sin<sup>2</sup>α}']))}
+  ${card('Парність і періодичність',P(['cos(−α) = cos α — парна','sin(−α) = −sin α — непарна','tg(−α) = −tg α — непарна','ctg(−α) = −ctg α — непарна']))}
+  ${card('Формули додавання',P(['sin(α + β) = sin α cos β + cos α sin β','sin(α − β) = sin α cos β − cos α sin β','cos(α + β) = cos α cos β − sin α sin β','cos(α − β) = cos α cos β + sin α sin β','tg(α + β) = {tg α + tg β|1 − tg α tg β}','tg(α − β) = {tg α − tg β|1 + tg α tg β}']))}
+  ${card('Формули подвійного аргументу',P(['sin 2α = 2 sin α cos α','cos 2α = cos<sup>2</sup>α − sin<sup>2</sup>α','cos 2α = 2cos<sup>2</sup>α − 1 = 1 − 2sin<sup>2</sup>α','tg 2α = {2 tg α|1 − tg<sup>2</sup>α}']))}
+  ${card('Формули пониження степеня',P(['sin<sup>2</sup>α = {1 − cos 2α|2}','cos<sup>2</sup>α = {1 + cos 2α|2}']))}
+  ${card('Градуси і радіани',P(['180° = π,  1° = {π|180}','α (рад) = α° · {π|180}','α° = α (рад) · {180°|π}']))}
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Формули зведення</h2><div style="overflow-x:auto">${rt}</div><p class="small" style="margin-top:8px">${fmt('Знак — за чвертю початкової функції (α гострий). Від {π|2} і {3π|2} назва змінюється (sin ↔ cos, tg ↔ ctg), від π і 2π — не змінюється.')}</p></div>`;
+}
+
+/* ---------- 12. Підсумковий тест ---------- */
+const MIXG=['val','d2r','r2d','big','parity','period','redSym','redNum','basicFind','addCollapse','dblGiven','lowExpr'];
+const MX={list:null,i:0,ans:[],fin:false};
+function startMX(){MX.list=MIXG.map(k=>prep(G[k](),'mc'));MX.i=0;MX.ans=[];MX.fin=false;INP.mx='';boardClear('12')}
+function isOk(t,a){if(a===undefined||a===null||a==='')return false;if(t.mode==='mc')return a===t.ans;const v=parseNum(a);return !isNaN(v)&&Math.abs(v-t.num)<1e-6}
+function view12(){
+  if(!MX.list)return `<div class="card" style="max-width:720px"><h2>Підсумковий тест</h2><p>12 завдань з усіх тем: радіани, значення, великі кути, парність, період, формули зведення, основні тотожності, формули додавання, подвійного аргументу і пониження степеня.</p><p>Є завдання з вибором відповіді (А–Д) і з відкритою відповіддю. Правильність видно лише в кінці. За кожне правильне завдання — 1 бал, оцінка за 12-бальною шкалою.</p><button class="btn" data-act="mxstart">Почати тест</button></div>`;
+  if(MX.fin){
+    const ok=MX.list.filter((t,i)=>isOk(t,MX.ans[i])).length,mark=Math.max(1,ok);
+    const rows=MX.list.map((t,i)=>{const a=MX.ans[i],g=isOk(t,a),your=a===undefined||a===''?'немає відповіді':t.mode==='mc'?`${LTR[a]}) ${t.opts[a]}`:a;
+      return `<li class="${g?'ok':'bad'}"><span class="mk">${g?'✓':'✗'}</span><span><span class="nm">${i+1}. ${fmt(t.q)}</span><span class="an">Ваша відповідь: ${fmt(String(your))}. Правильна: ${fmt(corText(t))}</span><details><summary>Розв'язання</summary><ol class="steps">${t.steps.map(s=>`<li>${fmt(s)}</li>`).join('')}</ol></details></span></li>`}).join('');
+    return `<div class="card"><div class="head"><h2>Результат</h2><span class="tag">підсумковий тест</span></div><p class="res">Правильно: ${ok} з 12 · Оцінка: ${mark}</p><ul class="props mx">${rows}</ul><div class="row"><button class="btn" data-act="mxstart">Пройти ще раз (нові завдання)</button></div></div>`;
+  }
+  const t=MX.list[MX.i],a=MX.ans[MX.i],last=MX.i===MX.list.length-1;
+  const prog=`<div class="pbar"><span style="width:${(MX.i/MX.list.length*100).toFixed(1)}%"></span></div>`;
+  return `<div class="grid2"><div class="card"><div class="head"><h2>Завдання ${MX.i+1} з ${MX.list.length}</h2><span class="tag">${t.topic}</span></div>${prog}
+   <p class="task">${fmt(t.q)}</p>${answerBody(t,'mx',a,false,'mxmc')}
+   <div class="row">${MX.i?'<button class="btn ghost" data-act="mxprev">← Назад</button>':''}<button class="btn" data-act="mxnext">${last?'Завершити тест':'Далі →'}</button></div>
+   <p class="small">Можна пропустити завдання й повернутися до нього кнопкою «Назад».</p></div>${boardHTML('12')}</div>`;
+}
+
+/* ---------- обробники ---------- */
+function view10(){return `<div class="topicbar"><span class="small">Тема:</span>${topics10()}</div>`+view10i()}
+const VIEWS={6:view6,7:()=>viewR('7'),9:()=>viewR('8'),10:view10,11:view11,12:view12};
+let HOPEN=false;
+function foldHints(){
+  document.querySelectorAll('#view div.hint').forEach(h=>{
+    const t=h.querySelector('b.t'),title=t?t.textContent:'Підказка';if(t)t.remove();
+    const d=document.createElement('details');d.className='hint';d.open=HOPEN;
+    d.innerHTML='<summary><b class="t"></b></summary><div class="hb">'+h.innerHTML+'</div>';
+    d.querySelector('b.t').textContent=title;
+    d.addEventListener('toggle',()=>{HOPEN=d.open});
+    h.replaceWith(d);
+  });
+}
+function afterRender(){if(TAB!=='6')stop6();foldHints();mountBoard();mountGB();if(TAB==='10'&&rs('10').topic==='red'&&S9.sub==='expl')bind9()}
+Object.assign(H,{
+ rtopic:e=>{const st=R[e.dataset.tab];st.topic=e.dataset.v;newR(e.dataset.tab);render()},
+ rpref:e=>{const st=R[e.dataset.tab];st.pref=e.dataset.v;newR(e.dataset.tab);render()},
+ rhint:e=>{const st=R[e.dataset.tab];st.hint=!st.hint;render()},
+ rnext:e=>{newR(e.dataset.tab);render()},
+ rstep:e=>{const st=R[e.dataset.tab];st.shown=Math.min(st.task.steps.length,st.shown+1);render()},
+ rall:e=>{const st=R[e.dataset.tab];st.shown=st.task.steps.length;render()},
+ rmc:e=>{const tab=TAB==='1'?'7':TAB==='9'?'8':TAB,st=R[tab];if(st.done)return;const j=Number(e.dataset.j),t=st.task;st.picked=j;const ok=j===t.ans;finishR(st,ok,ok?'<b>Правильно!</b>':`<b>Ні.</b> Правильна відповідь: ${corText(t)}.`);render()},
+ rchk:e=>{const tab=e.dataset.tab,st=R[tab],t=st.task;if(st.done)return;const v=parseNum(INP['r'+tab]);
+   if(isNaN(v)){st.fb='Введіть число, наприклад 0,5 або 3/4.';st.fbOk=false;render();return}
+   const ok=Math.abs(v-t.num)<1e-6;finishR(st,ok,ok?'<b>Правильно!</b>':`<b>Ні.</b> Правильна відповідь: ${corText(t)}${t.style==='frac'&&!Number.isInteger(t.num)?` (= ${numT(t.num,'dec')})`:''}.`);render()},
+ bcol:e=>{BD.col=e.dataset.v;BD.er=false;render()},
+ bw:e=>{BD.w=Number(e.dataset.v);render()},
+ ber:()=>{BD.er=!BD.er;render()},
+ bundo:()=>{const cv=$('#bc');if(!cv)return;const S=BD.st[cv.dataset.key];if(S&&S.length)S.pop();render()},
+ bclr:()=>{const cv=$('#bc');if(!cv)return;boardClear(cv.dataset.key);render()},
+ a6go:()=>{const v=parseAngle(INP.ang6);if(v===null||Math.abs(v)>7200){S6.err='Не вдалося прочитати кут. Приклади: 750, −390°, 17π/2, −11π/4 (до 20 обертів).';render();return}S6.err='';S6.deg=v;S6.prog=Math.abs(v);stop6();render();anim6()},
+ a6pre:e=>{INP.ang6=e.dataset.v;H.a6go()},
+ a6play:()=>{anim6()},
+ a6step:()=>{stop6();const tot=Math.abs(S6.deg);S6.prog=S6.prog>=tot-1e-6?Math.min(tot,360):Math.min(tot,(Math.floor(S6.prog/360+1e-9)+1)*360);upd6()},
+ a6full:()=>{stop6();S6.prog=Math.abs(S6.deg);upd6()},
+ a6fn:e=>{S6.fn=e.dataset.v;render()},
+ a6wide:e=>{S6.wide=Math.max(.5,Math.min(4,S6.wide*Number(e.dataset.v)));render()},
+ q6chk:()=>{const q=S6.qz;if(q.done)return;const l=parseNum(INP.q6l),r=parseNum(INP.q6r),n=Math.floor(q.d/360);if(isNaN(l)||isNaN(r))return;q.ok=l===n&&Math.abs(r-(q.d-360*n))<1e-9;q.done=true;S6.tot++;if(q.ok)S6.ok++;render()},
+ q6next:()=>{newQ6();render()},
+ q6show:()=>{INP.ang6=degT(S6.qz.d);H.a6go();window.scrollTo({top:0,behavior:'smooth'})},
+ r9sub:e=>{S9.sub=e.dataset.v;render()},
+ r9fn:e=>{S9.fn=e.dataset.v;render()},
+ r9B:e=>{S9.B=Number(e.dataset.v);if(S9.B===360)S9.s=-1;render()},
+ r9s:e=>{S9.s=Number(e.dataset.v);render()},
+ r9u:e=>{S9.u=e.dataset.v;render()},
+ mxstart:()=>{startMX();render()},
+ mxmc:e=>{MX.ans[MX.i]=Number(e.dataset.j);render()},
+ mxnext:()=>{const t=MX.list[MX.i];if(t.mode==='open')MX.ans[MX.i]=INP.mx;if(MX.i===MX.list.length-1){MX.fin=true}else{MX.i++;const n=MX.list[MX.i];INP.mx=n.mode==='open'?(MX.ans[MX.i]||''):'';boardClear('12')}render();window.scrollTo({top:0})},
+ mxprev:()=>{const t=MX.list[MX.i];if(t.mode==='open')MX.ans[MX.i]=INP.mx;MX.i--;const n=MX.list[MX.i];INP.mx=n.mode==='open'?(MX.ans[MX.i]||''):'';render()}
+});
+document.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.inp;if(k)INP[k]=ev.target.value});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const el=ev.target;if(!el.dataset||!el.dataset.inp)return;const a=el.dataset.enter||(el.dataset.inp[0]==='r'?'rchk':null);if(a&&H[a]){ev.preventDefault();H[a]({dataset:{tab:el.dataset.inp.slice(1)}})}});
+
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(el&&H[el.dataset.act])H[el.dataset.act](el)});
+new1();new2();new3();new5pt();new5z();render();
+</script>
+</body>
+</html>
